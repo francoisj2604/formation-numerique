@@ -80,11 +80,6 @@ window.NAV = [
     "h": "tailles-de-fichiers"
    },
    {
-    "t": "Les supports de stockage",
-    "m": "Le stockage",
-    "h": "stockage-de-fichiers"
-   },
-   {
     "t": "Gérer mes fichiers",
     "m": "Mes fichiers",
     "h": "gerer-mes-fichiers"
@@ -278,6 +273,11 @@ window.NAV = [
     "t": "La ligne du temps du numérique",
     "m": "Ligne du temps",
     "h": "ligne-du-temps"
+   },
+   {
+    "t": "Le musée Mac du local W",
+    "m": "Le musée Mac",
+    "h": "musee-mac"
    },
    {
     "t": "Les futurs métiers du numérique",

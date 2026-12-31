@@ -98,6 +98,7 @@
     'mes-ressources': '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
     'grands-concepts': '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>',
     'ligne-du-temps': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',
+    'musee-mac': '<path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>',
     'lexique': '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="m8 13 4-7 4 7M9.1 11h5.7"/>',
     'fiches-memo': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/>',
     'futurs-metiers': '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
@@ -354,6 +355,123 @@ function barreEtapes(i, noms, attr) {
     + b(noms[i + 1], 'suiv', 'Étape suivante');
 }
 
+/* ---------- Parcours essentiel ----------
+   Le menu des parties est partagé en deux : ce qu'il faut faire, puis « Pour approfondir ».
+   PARCOURS : page: [durée estimée en minutes (0 = deux séances), 'parties essentielles'] ; la vidéo et l'évaluation s'ajoutent seules.
+   Les parties essentielles doivent couvrir toutes les notions de l'évaluation (evaluations.js) : voir outils/parcours_test.mjs.
+   Une étape se coche seule : vidéo regardée, dernier exercice de la partie terminé, liste de la mission complète, ou partie lue jusqu'en bas s'il n'y a pas d'exercice
+   (fn-parcours, sur l'appareil seulement). Ce bloc passe avant les guides et la navigation, qui suivent l'ordre des boutons. */
+(function () {
+  'use strict';
+  const PARCOURS = {
+    'architecture-de-lordinateur': [0, 'explorer comparer connecteurs mission'],
+    'explorateur-dinternet': [35, 'bases lab compare'],
+    'impact-ecologique': [25, 'vie energie calcul'],
+    'limites-de-lia': [35, 'lunes pieges detective reflexes'],
+    'mes-mots-de-passe': [45, 'comprendre creer retenir enregistrer fuites double'],
+    'programmer-la-microbit': [0, 'carte makecode defis bug'],
+    'travailler-a-plusieurs': [0, 'outil coecrire ensemble collecter mission'],
+    'comment-apprend-une-ia': [45, 'regles etapes entraine'],
+    'gerer-mes-fichiers': [35, 'ou enregistrer organiser nommer telecharger pratiques'],
+    'info-ou-intox': [45, 'vrai-faux tri enquete ia page-modifiee partager'],
+    'ma-vie-privee': [45, 'traces reglages wifi'],
+    'pegi': [45, 'decouvrir pictos age reflexes mission'],
+    'que-faire-si': [45, 'reflexes harcelement temoin situations aide'],
+    'communiquer-a-lere-du-numerique': [45, 'snapchat recommandations fournisseurs choisir pratiques'],
+    'gratuit-ou-payant': [30, 'modeles produit contreparties questions jouer'],
+    'les-algorithmes': [30, 'comprendre robot partout'],
+    'maitriser-les-e-mails': [40, 'decouvrir rediger gerer traiter suspect'],
+    'mon-temps-d-ecran': [35, 'bien-etre test attention journal reglages conseils'],
+    'premiers-pas-tableur': [45, 'decouvrir calculer graphique mission'],
+    'rechercher-et-verifier': [45, 'chercher documents verifier'],
+    'word-sur-ipad': [0, 'decouvrir mise-en-page pdf partager mission'],
+    'ecrire-un-bon-prompt': [25, 'recette avantapres testeur'],
+    'ia-et-mes-donnees': [35, 'donnees energie choisir partage'],
+    'les-formats-de-fichiers': [45, 'decouvrir trier logiciels exporter mission'],
+    'mes-droits-en-ligne': [30, 'droits retirer expression jeu'],
+    'netiquette': [30, 'definition ou regles malentendus pourquoi questions'],
+    'presenter-avec-keynote': [0, 'preparer diapos animer app oral mission'],
+    'tailles-de-fichiers': [30, 'bit octet unites tailles calculer']
+  };
+  const page = document.body.dataset.page, P = PARCOURS[page], nav = document.querySelector('.ar-onglets, .xp-tabs, .guide-menu'); if (!P || !nav) return;
+  const CLE = 'fn-parcours', tout = () => { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } };
+  const cle = b => b.dataset.tab || b.dataset.view || b.dataset.theme, B = [...nav.querySelectorAll('button')], bouton = id => B.find(b => cle(b) === id);
+  const E = ['intro-video', ...P[1].split(' '), 'evaluation'].filter(bouton), partie = id => document.getElementById(id) || document.querySelector(`section[data-theme="${id}"]`);
+  const autres = B.filter(b => !E.includes(cle(b)));
+  const groupe = (cl, titre) => { const g = document.createElement('div'); g.className = 'pc-g ' + cl; g.setAttribute('role', 'group'); g.setAttribute('aria-label', titre); g.innerHTML = `<p class="pc-t"><strong>${titre}</strong> <span></span> <em></em></p><div class="pc-b"></div>`; return g; };
+  const g1 = groupe('pc-ess', 'Parcours essentiel'), g2 = groupe('pc-plus', 'Pour approfondir');
+  const numero = b => b.querySelector(':scope > span, :scope > b');
+  E.forEach((id, i) => {
+    const b = bouton(id), n = document.createElement('span'), t = partie(id)?.querySelector(':scope > h2 > span'); n.className = 'pc-n';
+    n.innerHTML = `<b>${i + 1}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`;
+    numero(b)?.remove(); b.prepend(n); g1.lastChild.append(b);
+    if (t && /^\d+$/.test(t.textContent.trim())) t.textContent = String(i + 1).padStart(2, '0');   // titres numérotés des guides
+  });
+  B.forEach(b => b.childNodes.forEach(x => { if (x.nodeType === 3) x.data = x.data.replace(/ (?=[?!:])/g, '\u00a0'); }));   // jamais de « ? » seul à la ligne
+  autres.forEach(b => { numero(b)?.remove(); g2.lastChild.append(b); const t = partie(cle(b))?.querySelector(':scope > h2 > span'); if (t && /^\d+$/.test(t.textContent.trim())) t.remove(); });
+  g2.querySelector('.pc-t span').textContent = 'Si tu as fini, ou si on te le demande en classe';
+  nav.classList.add('pc'); nav.append(g1); if (autres.length) nav.append(g2);
+  /* Ce qu'il reste à faire pour cocher l'étape ouverte */
+  const consigne = {}, ouverte = () => E.find(id => bouton(id).getAttribute('aria-pressed') === 'true');
+  const aider = () => { const id = ouverte(), em = g1.querySelector('.pc-t em'), t = id && !(tout()[page] || {})[id] && consigne[id] || ''; if (em.textContent !== t) em.textContent = t; };
+  new MutationObserver(aider).observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+  const afficher = () => {
+    const f = tout()[page] || {}, n = E.filter(id => f[id]).length;
+    E.forEach(id => { const b = bouton(id); b.classList.toggle('pc-fait', !!f[id]); if (f[id]) b.setAttribute('aria-description', 'Étape faite'); else b.removeAttribute('aria-description'); });
+    g1.classList.toggle('pc-fini', n === E.length);
+    g1.querySelector('.pc-t span').textContent = n === E.length ? 'Terminé, bravo !' : n ? `${n} étape${n > 1 ? 's' : ''} sur ${E.length}` : `${E.length} étapes, ${P[0] ? `environ ${P[0]} minutes` : 'en deux séances'}`;
+    aider();
+  };
+  const cocher = id => { const t = tout(); if (t[page] && t[page][id]) return; (t[page] = t[page] || {})[id] = 1; try { localStorage.setItem(CLE, JSON.stringify(t)); } catch (e) { } afficher(); };
+  afficher();
+  /* Pas de bouton seul sur la dernière ligne : on passe à trois par ligne */
+  const ranger = () => [g1, g2].forEach(g => {
+    const z = g.lastChild, L = [...z.children]; z.classList.remove('pc-3'); if (L.length < 4 || !z.offsetWidth) return;
+    if (L[L.length - 1].offsetTop > L[L.length - 2].offsetTop + 9) z.classList.add('pc-3');
+  });
+  let large = 0; new ResizeObserver(() => { if (nav.clientWidth !== large) { large = nav.clientWidth; ranger(); } }).observe(nav); document.fonts?.ready.then(ranger);
+  document.addEventListener('DOMContentLoaded', () => setTimeout(() => {   // une fois les exercices construits
+    const lire = [];
+    E.forEach(id => {
+      const z = partie(id); if (!z) return;
+      if (id === 'intro-video') {
+        const v = z.querySelector('video'); if (!v) return;
+        consigne[id] = 'Pour cocher cette étape, regarde la vidéo.';
+        let vu = 0, d = 0;   // il faut avoir regardé, pas seulement avancé jusqu'à la fin
+        v.addEventListener('timeupdate', () => { const e = v.currentTime - d; if (e > 0 && e < 2) vu += e; d = v.currentTime; if (v.duration && vu > v.duration * .8) cocher(id); });
+        return;
+      }
+      const ex = [...z.querySelectorAll('.ex[data-ex], .cx-jeu')].pop();
+      consigne[id] = id === 'evaluation' ? 'Pour cocher cette étape, termine l’évaluation.' : ex ? 'Pour cocher cette étape, termine le dernier exercice.' : 'Pour cocher cette étape, lis la partie jusqu’en bas.';
+      const fiche = id === 'mission' && !ex && z.querySelector('[data-memo]');
+      if (fiche) {   // mission : toute la liste cochée ; PEGI (cases = pictogrammes) : nom, âge et avis complétés
+        const analyse = page === 'pegi', C = [...fiche.querySelectorAll('input[type=checkbox]')];
+        consigne[id] = analyse ? 'Pour cocher cette étape, complète ton analyse.' : 'Pour cocher cette étape, coche tout ce qui est fait dans ta mission.';
+        const voir = () => { if (analyse ? [...fiche.querySelectorAll('input[type=text], textarea')].every(x => x.value.trim()) && fiche.querySelector('input[type=radio]:checked') : C.length && C.every(x => x.checked)) cocher(id); };
+        ['input', 'change'].forEach(t => fiche.addEventListener(t, voir)); voir(); return;
+      }
+      if (!ex) { lire.push({ id, z, t: 0 }); return; }
+      const voir = () => { if (ex.matches('.fini') || ex.querySelector('.fq-bilan, .cx-final') || /^Score/.test(ex.querySelector('.ex-score')?.textContent || '')) cocher(id); };
+      new MutationObserver(voir).observe(ex, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'] }); voir();
+    });
+    if (lire.length) setInterval(() => {   // partie sans exercice : au moins 20 secondes, et le bas de la partie vu
+      if (document.hidden) return;
+      lire.forEach(x => { if (!x.z.getClientRects().length) return; x.t++; const r = x.z.getBoundingClientRect(); if (r.bottom < innerHeight + 60 && r.bottom > 0) x.bas = 1; if (x.bas && x.t >= 20) cocher(x.id); });
+    }, 1000);
+    /* badge déjà obtenu (autre appareil, élève reconnecté) : l'évaluation est faite */
+    const id = partie('evaluation')?.querySelector('.cx-jeu')?.id;
+    const badge = () => { try { if (id && (JSON.parse(localStorage.getItem('fn-jedi-quiz')) || {})[id]) cocher('evaluation'); } catch (e) { } afficher(); };
+    document.addEventListener('fn-ex-maj', badge); badge();
+  }, 0));
+})();
+
+/* Étape précédente / suivante : on compte seulement les parties du groupe ouvert (parcours essentiel ou « Pour approfondir ») */
+function pasDuGroupe(nav, ici, boutons, nom, attr) {
+  const g = ici.closest('.pc-g'), L = g ? boutons.filter(b => g.contains(b)) : boutons, i = L.indexOf(ici);
+  nav.innerHTML = barreEtapes(i, L.map(nom), k => attr(L[k]));
+  if (g && g.matches('.pc-plus')) nav.querySelector('.guide-suite-n').firstChild.data = `Pour approfondir, ${i + 1} sur ${L.length}`;
+}
+
 /* Guides à fiches (page « Mes identifiants », modèle de la page Teams) */
 (function () {
   'use strict';
@@ -369,9 +487,9 @@ function barreEtapes(i, noms, attr) {
   suite.className = 'guide-suite etape-suite'; suite.setAttribute('aria-label', 'Thème précédent ou suivant');
   if (themes.length > 1) themes[themes.length - 1].after(suite);
   function majSuite() {
-    const ids = themes.map(t => t.dataset.theme), i = ids.indexOf(theme);
-    suite.hidden = i < 0;
-    if (i >= 0) suite.innerHTML = barreEtapes(i, ids.map(nomTheme), k => `data-suite="${ids[k]}"`);
+    const ici = btns.find(b => b.dataset.theme === theme);
+    suite.hidden = !ici;
+    if (ici) pasDuGroupe(suite, ici, btns, b => nomTheme(b.dataset.theme), b => `data-suite="${b.dataset.theme}"`);
   }
 
   function apply() {
@@ -412,7 +530,7 @@ function barreEtapes(i, noms, attr) {
 
 /* ---------- Navigation commune des pages d'activité ----------
    .etape-suite : étape précédente / suivante sous les onglets (les guides à fiches ont la leur, plus haut).
-   .page-suite  : page précédente / retour à l'unité / page suivante, en bas de page, dans l'ordre de nav.js. */
+   La barre « Changer de page » du bas a été retirée à la demande du prof (31/12/2026) : ne pas la remettre. */
 (function () {
   'use strict';
   const main = document.querySelector('main'); if (!main) return;
@@ -427,8 +545,8 @@ function barreEtapes(i, noms, attr) {
     nav.className = 'guide-suite etape-suite'; nav.setAttribute('aria-label', 'Étape précédente ou suivante');
     (zone.matches('.xp') ? zone : sections[sections.length - 1]).after(nav);
     const maj = () => {
-      const i = Math.max(0, onglets.findIndex(b => b.getAttribute('aria-pressed') === 'true'));
-      nav.innerHTML = barreEtapes(i, onglets.map(o => esc(nom(o))), k => `data-pas="${k}"`);
+      const ici = onglets.find(b => b.getAttribute('aria-pressed') === 'true') || onglets[0];
+      pasDuGroupe(nav, ici, onglets, o => esc(nom(o)), o => `data-pas="${onglets.indexOf(o)}"`);
     };
     nav.addEventListener('click', e => {
       const b = e.target.closest('[data-pas]'); if (!b) return;
@@ -438,34 +556,6 @@ function barreEtapes(i, noms, attr) {
     new MutationObserver(maj).observe(barre, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
     maj();
   }
-
-  const page = document.body.dataset.page, NAV = window.NAV || [];
-  const parent = (function cherche(liste) {
-    for (const n of liste) { if ((n.c || []).some(k => k.h === page)) return n; const r = cherche(n.c || []); if (r) return r; }
-    return null;
-  })(NAV);
-  if (!parent) return;
-  const freres = parent.c, i = freres.findIndex(k => k.h === page), unite = /^u(\d)-/.exec(parent.h || '');
-  const prec = freres[i - 1]; let suiv = freres[i + 1], motSuiv = 'Page suivante';
-  if (!suiv && unite) { suiv = NAV.find(n => (n.h || '').startsWith('u' + (+unite[1] + 1) + '-')); motSuiv = 'Unité suivante'; }
-  const lien = (n, cls, mot, avant, apres) => n ? `<a class="btn ${cls}" href="${n.h}.html">${avant}<span><small>${mot}</small>${esc(n.t.replace(/^U(\d) - /, 'U$1 · ').replace(/'/g, '’'))}</span>${apres}</a>` : '<span></span>';
-  const bas = document.createElement('nav');
-  bas.className = 'page-suite'; bas.setAttribute('aria-label', 'Changer de page');
-  const ou = unite ? 'l’unité U' + unite[1] : '« ' + esc(parent.t.replace(' numériques', '')) + ' »';
-  bas.innerHTML = `<p class="page-suite-t"><strong></strong> <span>Page ${i + 1} sur ${freres.length}</span></p>`
-    + lien(prec, 'ghost', 'Page précédente', '<i aria-hidden="true">←</i>', '')
-    + `<a class="btn ghost page-suite-haut" href="${parent.h}.html">${unite ? 'Toute l’unité U' + unite[1] : 'Toutes les pages'}</a>`
-    + lien(suiv, 'ghost page-suite-s', motSuiv, '', '<i aria-hidden="true">→</i>');
-  /* Un seul bouton en couleur à la fois : l'étape suivante, puis la page suivante une fois à la dernière étape */
-  const etapes = document.querySelector('.etape-suite');
-  const majBas = () => {
-    const fin = !etapes || (!etapes.hidden && !etapes.querySelector('.suiv')), s = bas.querySelector('.page-suite-s');
-    if (s) s.classList.toggle('ghost', !fin);
-    bas.querySelector('strong').textContent = motSuiv === 'Unité suivante' && fin ? 'Unité U' + unite[1] + ' terminée ? Passe à la suivante' : etapes && fin && suiv ? 'Page terminée ? Continue dans ' + ou.replace('&amp;', '&') : 'Les autres pages de ' + ou.replace('&amp;', '&');
-  };
-  if (etapes) new MutationObserver(majBas).observe(etapes, { childList: true, attributes: true, attributeFilter: ['hidden'] });
-  majBas();
-  main.appendChild(bas);
 })();
 
 /* ---------- Apparition des box au défilement ----------
@@ -1385,9 +1475,8 @@ document.addEventListener('DOMContentLoaded', () => {
     'programmer-la-microbit': '[data-memo="mb-defis"]',
     'rechercher-et-verifier': '.rc-mots, .rc-urls, #rc-fa-jeu, #entrainer .rc-docs-nav, #en-vrai .rc-intro',
     'robots-et-logigrammes': '#rb-jeu, .lg-exo, [data-memo="rb-carnet"], [data-memo="rb-synthese"]',
-    'stockage-de-fichiers': '[data-memo="stockage-labo"]',
     'stop-motion': '[data-memo="sm-projet"], [data-memo="sm-inverse"]',
-    'tailles-de-fichiers': '.tf-bits, #tf-tri, [data-memo="tailles-prenom"], [data-memo="tailles-conversions"]',
+    'tailles-de-fichiers': '.tf-bits, #tf-tri, [data-memo="tailles-prenom"], [data-memo="tailles-conversions"], [data-memo="stockage-labo"]',
     'travailler-a-plusieurs': '[data-memo="co-mission"]',
     'word-sur-ipad': '[data-memo="wd-mission"]'
   };
@@ -1668,15 +1757,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const page = document.body.dataset.page || '', tete = document.querySelector('main .hero'), nav = typeof NAV === 'undefined' ? [] : NAV;
   const unite = nav.find(n => /^u[1-5]-/.test(n.h) && (n.h === page || (n.c || []).some(c => c.h === page)));
   const outils = nav.find(n => n.h === 'mes-outils-numeriques'), outil = outils && [outils, ...outils.c.flatMap(c => [c, ...(c.c || [])])].some(c => c.h === page);
-  if (!tete || !(unite || outil) || page === 'dessiner-avec-du-code') return; // page d'exercices : pas de fiche mémo
-  const groupe = page === 'mes-outils-numeriques' || unite && unite.h === page, titre = groupe ? 'Fiches mémo' : 'Fiche mémo';
+  const ressources = page === 'mes-ressources'; // sa vidéo est accompagnée d'un accès à toutes les fiches
+  if (!tete || !(unite || outil || ressources) || page === 'dessiner-avec-du-code') return; // page d'exercices : pas de fiche mémo
+  const groupe = page === 'mes-outils-numeriques' || ressources || unite && unite.h === page, titre = groupe ? 'Fiches mémo' : 'Fiche mémo';
   const lien = (classe, html) => {
     const a = document.createElement('a'); a.className = classe; a.innerHTML = html;
-    a.href = 'fiches-memo.html#' + (page === 'mes-outils-numeriques' ? 'outils' : groupe ? page.slice(0, 2) : page); return a;
+    a.href = 'fiches-memo.html' + (ressources ? '' : '#') + (ressources ? '' : page === 'mes-outils-numeriques' ? 'outils' : groupe ? page.slice(0, 2) : page); return a;
   };
-  const feuille = `<span class="mo-vue-f"><img src="../assets/img/fiches/${page}.webp" alt="" width="264" height="373"></span>`;
+  const feuille = `<span class="mo-vue-f"><img src="../assets/img/fiches/${ressources ? 'les-algorithmes' : page}.webp" alt="" width="264" height="373"></span>`;
   const barre = document.querySelector('main .guide-menu, main .ar-tete:has(.ar-onglets), main .xp-tabs');
   if (barre) { barre.classList.add('avec-fiche'); barre.append(lien('mo-vue', `<span class="mo-vue-t">${titre}</span>${feuille}`)); }
+  /* la fiche mémo se range dans la boîte de la vidéo, à côté du film ; celle du menu se cache alors dans « Introduction » (style.css) */
+  const film = document.querySelector('main .va-carte .va-txt');
+  if (film && (!groupe || ressources)) { film.append(lien('va-fiche', `${feuille}<span class="va-fiche-txt"><strong>${titre}</strong><span>${ressources ? 'À relire avant une évaluation.' : 'L’essentiel, à relire ou à compléter.'}</span><span class="btn">${ressources ? 'Voir les fiches' : 'Ouvrir la fiche'}</span></span>`)); if (!barre) return; }
+  if (ressources) return;
   const suite = tete.nextElementSibling, apres = suite && suite.matches('.page-jump') ? suite : tete;
   apres.after(lien('mo-boite' + (barre ? ' avec-menu' : ''), `${feuille}<span class="mo-boite-txt"><strong>${titre}</strong><span>${groupe ? (page === 'mes-outils-numeriques' ? 'Une fiche par outil : choisis celle que tu veux relire.' : 'Une fiche par activité : choisis celle que tu veux relire.') : 'L’essentiel de cette page, à relire, à compléter ou à imprimer.'}</span></span><span class="btn">${groupe ? 'Voir les fiches' : 'Ouvrir la fiche'}</span>`));
 });
@@ -1826,7 +1920,7 @@ window.Volets = (function () {
 /* Impression : les images pas encore affichées sont chargées avant */
 window.addEventListener('beforeprint', () => document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; }));
 
-/* Partie « Intro vidéo » : gros bouton de lecture, pause quand on change de partie */
+/* Partie « Introduction » : gros bouton de lecture, pause quand on change de partie */
 window.Films = f => {
   const v = f.querySelector('video'), b = f.querySelector('.va-play'), err = f.closest('.va').querySelector('.va-err');
   v.controls = false; /* la barre de lecture n'apparaît qu'au lancement */

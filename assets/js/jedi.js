@@ -263,7 +263,7 @@ ${t1}
   }
   function planifier() { if (!suivi()) return; clearTimeout(minuterie); minuterie = setTimeout(() => { const s = suivi(); if (s && s.sig !== JSON.stringify(etatLocal())) synchro(); }, 4000); }
   function deconnecter() { /* on efface aussi les réponses : l'iPad est prêt pour un autre élève */
-    Object.keys(localStorage).filter(k => /^fn-(ex|quiz|grille)-/.test(k) || ['fn-attente', 'fn-chasse', 'fn-essais', SV, EC, NV, QZ, EXB, 'fn-jedi-badges', 'fn-eleve', 'fn-revoir', 'fn-ordre', 'fn-xp-bases', 'fn-phish', 'fn-archi-test-v3', 'fn-fm-tri-best', 'fn-memo-gop-quiz'].includes(k)).forEach(k => localStorage.removeItem(k));
+    Object.keys(localStorage).filter(k => /^fn-(ex|quiz|grille)-/.test(k) || ['fn-attente', 'fn-chasse', 'fn-essais', 'fn-parcours', SV, EC, NV, QZ, EXB, 'fn-jedi-badges', 'fn-eleve', 'fn-revoir', 'fn-ordre', 'fn-xp-bases', 'fn-phish', 'fn-archi-test-v3', 'fn-fm-tri-best', 'fn-memo-gop-quiz'].includes(k)).forEach(k => localStorage.removeItem(k));
   }
   const ERR = { code: 'Ce code n’existe pas. Vérifie chaque caractère, ou demande à ton professeur.', reseau: 'Pas de connexion pour le moment. Tes résultats restent sur cet iPad et seront envoyés plus tard.', occupe: 'Beaucoup d’élèves se connectent en même temps. Réessaie dans une minute.' };
   const champsNom = el => `<div class="jd-champs"><label>Prénom<input name="p" autocomplete="given-name" value="${esc(el.prenom)}" required></label><label>Nom<input name="n" autocomplete="family-name" value="${esc(el.nom)}" required></label></div><button class="btn ghost" type="submit">Enregistrer</button>`;

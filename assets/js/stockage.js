@@ -1,4 +1,4 @@
-/* Stockage de fichiers : le laboratoire des supports (sous-page de « Gérer mes fichiers ») */
+/* Stockage de fichiers : le laboratoire des supports (onglet « Supports » des tailles de fichiers) */
 (function () {
 'use strict';
 if (!document.getElementById('st-timeline')) return;

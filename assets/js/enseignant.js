@@ -134,7 +134,7 @@ ${recommences(E)}
 
   /* ---------- Fiche de rattrapage : pages datées dans « Activités réalisées » ---------- */
   const TITRES = {}; (function lireNav(l) { l.forEach(x => { if (x.h) TITRES[x.h] = x.t.replace(/'/g, '’'); if (x.c) lireNav(x.c); }); })(window.NAV || []);
-  const SANS_MEMO = ['mes-ressources', 'ligne-du-temps', 'lexique', 'grands-concepts', 'liens-utiles', 'futurs-metiers'], SOMMAIRE = /^(u[1-5]-|mes-outils-numeriques$)/;
+  const SANS_MEMO = ['mes-ressources', 'ligne-du-temps', 'musee-mac', 'lexique', 'grands-concepts', 'liens-utiles', 'futurs-metiers'], SOMMAIRE = /^(u[1-5]-|mes-outils-numeriques$)/;
   let R = [];
   function dates() {
     const d = new Date(), i = k => z.querySelector(`[data-d="${k}"]`); i('au').value = V.au || iso(d);
