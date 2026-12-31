@@ -257,31 +257,37 @@ window.NAV = [
   ]
  },
  {
-  "t": "Grands concepts",
-  "h": "grands-concepts"
- },
- {
-  "t": "La ligne du temps du numérique",
-  "m": "Ligne du temps",
-  "h": "ligne-du-temps"
- },
- {
-  "t": "Le lexique complet",
-  "m": "Lexique",
-  "h": "lexique"
- },
- {
-  "t": "Les fiches mémo",
-  "m": "Fiches mémo",
-  "h": "fiches-memo"
- },
- {
-  "t": "Les futurs métiers du numérique",
-  "m": "Futurs métiers",
-  "h": "futurs-metiers"
- },
- {
-  "t": "Liens utiles",
-  "h": "liens-utiles"
+  "t": "Mes ressources",
+  "h": "mes-ressources",
+  "c": [
+   {
+    "t": "Le lexique complet",
+    "m": "Lexique",
+    "h": "lexique"
+   },
+   {
+    "t": "Grands concepts",
+    "h": "grands-concepts"
+   },
+   {
+    "t": "Les fiches mémo",
+    "m": "Fiches mémo",
+    "h": "fiches-memo"
+   },
+   {
+    "t": "La ligne du temps du numérique",
+    "m": "Ligne du temps",
+    "h": "ligne-du-temps"
+   },
+   {
+    "t": "Les futurs métiers du numérique",
+    "m": "Futurs métiers",
+    "h": "futurs-metiers"
+   },
+   {
+    "t": "Liens utiles",
+    "h": "liens-utiles"
+   }
+  ]
  }
 ];

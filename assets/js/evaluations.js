@@ -564,11 +564,11 @@ window.EVALUATIONS = {
           [1, '« Où vivent-ils ? » et « Que mangent-ils ? » sont deux parties de ton exposé. Quel style choisis-tu ?', ['Titre 2 pour les deux', 'Titre 1, puis Titre 2', 'Normal, en gras et en grand'], 'Deux titres de même importance reçoivent le même style.'],
           [2, 'Ton texte cite trois animaux. Comment les présentes-tu pour qu’on les voie vite ?', ['Avec une liste à puces', 'Avec trois styles Titre 1', 'Avec trois polices'], 'Dans une liste, chaque élément a sa ligne.']
         ] },
-      { f: 'classer', t: 'Dans quel onglet de Word trouves-tu chaque outil ?', boites: ['Accueil', 'Insertion', 'Disposition', 'Révision'], par: [[0, 1, 2], [3, 4, 5]],
-        cartes: [['Passer la page en format paysage', 2], ['Laisser un commentaire', 3], ['Ajouter un pied de page', 1], ['Changer la couleur d’un mot', 0], ['Élargir les marges', 2], ['Ajouter un tableau', 1]],
+      { f: 'classer', t: 'Dans quel onglet de Word trouves-tu chaque outil ?', boites: ['Accueil', 'Insérer', 'Mise en page', 'Révision'], par: [[0, 1, 2], [3, 4, 5]],
+        cartes: [['Passer la feuille à l’horizontale', 2], ['Laisser un commentaire', 3], ['Ajouter un pied de page', 1], ['Changer la couleur d’un mot', 0], ['Élargir les marges', 2], ['Ajouter un tableau', 1]],
         pts: [
-          [0, 'Tu veux mettre ta page en format paysage. Quel onglet ouvres-tu ?', ['Disposition', 'Insertion', 'Accueil'], 'Disposition règle la page elle-même : marges et orientation.'],
-          [0, 'Tu veux changer la couleur d’un mot. Quel onglet ouvres-tu ?', ['Accueil', 'Révision', 'Insertion'], 'La mise en forme du texte se trouve dans Accueil.']
+          [0, 'Ton tableau est trop large : il te faut une feuille à l’horizontale. Quel onglet ouvres-tu ?', ['Mise en page', 'Insérer', 'Accueil'], 'Mise en page règle la feuille elle-même : marges et orientation.'],
+          [0, 'Tu veux changer la couleur d’un mot. Quel onglet ouvres-tu ?', ['Accueil', 'Révision', 'Insérer'], 'La mise en forme du texte se trouve dans Accueil.']
         ] },
       { f: 'classer', t: 'Tu rends un travail de huit pages. Quel outil règle chaque problème ?', boites: ['Page de garde', 'Saut de page', 'En-tête ou pied de page', 'Note de bas de page'], par: [[0, 1, 2], [3, 4, 5]],
         cartes: [['Expliquer « lave » sans couper la phrase', 3], ['Voir ta classe en bas des huit pages', 2], ['Commencer le chapitre 2 en haut d’une feuille', 1], ['Montrer le titre et ton nom avant le texte', 0], ['Voir le numéro de chaque page', 2], ['Indiquer la source d’un chiffre, tout en bas', 3]],
@@ -848,7 +848,7 @@ window.EVALUATIONS = {
       { f: 'reglages', titre: 'Confidentialité et sécurité', t: 'Lina veut que chaque appli reçoive le strict nécessaire, sans perdre son chemin dans Plans ni couper son dictaphone. Règle son iPad.',
         lignes: [
           ['Plans', 'Position', 2, 1, ['Jamais', 'Si l’app est active', 'Toujours']], ['Calculatrice', 'Position', 1, 0, ['Jamais', 'Si l’app est active', 'Toujours']],
-          ['Jeu « Pixel Run »', 'Photos, pour choisir un avatar', 2, 1, ['Aucune', 'Photos sélectionnées', 'Toutes']], ['Dictaphone', 'Micro', 1, 1], ['Autoriser les apps à demander le suivi', '', 1, 0], ['Code de déverrouillage', '', 1, 1]
+          ['Jeu « Pixel Run »', 'Photos, pour choisir un avatar', 2, 1, ['Aucune', 'Photos sélectionnées', 'Toutes']], ['Dictaphone', 'Micro', 1, 1], ['Autoriser les demandes de suivi des apps', '', 1, 0], ['Code de déverrouillage', '', 1, 1]
         ],
         attendu: ['les quatre réglages trop ouverts sont corrigés', 'le dictaphone et le code ne changent pas'],
         pts: [

@@ -63,7 +63,7 @@ html[data-mode="sombre"] body::before {
 :where(html[data-mode="sombre"]) .site-footer { border-top: 1px solid rgba(255, 255, 255, 0.06); }
 :where(html[data-mode="sombre"]) .footer-badge { background: #111111; color: #ffffff; }
 :where(html[data-mode="sombre"]) .footer-badge b { color: #ff4fb0; }
-@media (max-width: 999px) {
+@media (max-width: 699px) {
 :where(html[data-mode="sombre"]) .mainnav { background: rgba(30, 30, 34, 0.97); border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
 }
 :where(html[data-mode="sombre"]) .guide-menu { border: 1px solid rgba(255, 255, 255, 0.09); }
@@ -298,6 +298,7 @@ html[data-mode="sombre"] body::before {
 :where(html[data-mode="sombre"]) .mdp-secret strong { color: #ff8ccb; }
 :where(html[data-mode="sombre"]) .mdp-secret { border: 1px solid #602948; }
 :where(html[data-mode="sombre"]) .cache img { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.48)); }
+:where(html[data-mode="sombre"]) .cs-i { background: rgba(43, 43, 43, 0.92); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.528); }
 :where(html[data-mode="sombre"]) .gop-ico { color: var(--accent-texte); }
 :where(html[data-mode="sombre"]) .m-gratuit { --m-soft: #19432e; }
 :where(html[data-mode="sombre"]) .m-open { --m-soft: #1b2846; }
@@ -1492,7 +1493,7 @@ html[data-mode="sombre"] body::before {
 :where(html[data-mode="sombre"]) .teinte-comm main { --accent-soft: #183e35; }
 :where(html[data-mode="sombre"]) .teinte-crea .outil:hover .outil-go,
 :where(html[data-mode="sombre"]) .teinte-crea .seq-act:hover .outil-go { color: #ffffff; }
-:where(html[data-mode="sombre"]) .teinte-crea main { --accent-soft: #432719; }
+:where(html[data-mode="sombre"]) .teinte-crea main { --accent-soft: #2a3d17; }
 :where(html[data-mode="sombre"]) .teinte-secu main { --accent-soft: #2a1b46; }
 :where(html[data-mode="sombre"]) [class*="teinte-"]:not(.teinte-ia)::before { background: radial-gradient(40vw 34vw at 8% 18%, rgba(var(--u-rgb), .12), transparent 70%), radial-gradient(38vw 32vw at 92% 40%, rgba(var(--u-rgb), .08), transparent 70%); }
 :where(html[data-mode="sombre"]) .lg-fl { stroke: #ffffff; }
@@ -2145,6 +2146,7 @@ html[data-mode="sombre"] body::before {
 :where(html[data-mode="sombre"]) .co-liste > li::before { color: #ffffff; }
 :where(html[data-mode="sombre"]) .co-ok { color: #7ee7b3; }
 :where(html[data-mode="sombre"]) .co-faute { color: #e58092; }
+:where(html[data-mode="sombre"]) .re-revoir ol b { color: #ffffff; }
 :where(html[data-mode="sombre"]) .page-jump a { background: rgba(43, 43, 43, 0.8); border: 1px solid rgba(255, 255, 255, 0.09); }
 :where(html[data-mode="sombre"]) .page-jump a:hover { color: #ffffff; }
 :where(html[data-mode="sombre"]) .student .pic img { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.304)); }
@@ -2198,14 +2200,14 @@ html[data-mode="sombre"] img[src$="b33c43d19f01.webp"] { background: #fff; }
 html[data-mode="sombre"] .ch-opts img.ch-fwb { background: #fff; border-radius: 5px; padding: 2px; width: 22px; height: 22px; }
 html[data-mode="sombre"] .vz-tab-fus { background: linear-gradient(90deg, transparent, rgba(224, 37, 143, .13) 20%, rgba(224, 37, 143, .13) 80%, transparent); }
 /* Accueil : compteur du jeu sur la photo */
-html[data-mode="sombre"] .cache-score { background: rgba(28, 28, 32, .9); }
+html[data-mode="sombre"] .cache-score.ouvert:not(.gagne) { background: rgba(28, 28, 32, .94); } html[data-mode="sombre"] .cache-score:not(.ouvert) .cs-i { background: rgba(255, 255, 255, .92); color: #a30d63; }
 /* E-mails : anatomie d'une adresse */
 html[data-mode="sombre"] .adr, html[data-mode="sombre"] .adr-parts, html[data-mode="sombre"] .adr-autre { --a: #4a4553; --d: #8b5fd8; }
 html[data-mode="sombre"] .adr-parts .adr-u code { color: var(--accent-texte); }
 html[data-mode="sombre"] .adr-parts .adr-a code { color: #d8d4de; }
 html[data-mode="sombre"] .adr-parts .adr-d code { color: #b99cf0; }
 /* Couleurs de thème utilisées comme texte : versions plus claires */
-html[data-mode="sombre"] .lx-page, html[data-mode="sombre"] .seq-page { --c-info: #5b9cf0; --c-comm: #1fbf9f; --c-crea: #ff9360; --c-secu: #a283ee; }
+html[data-mode="sombre"] .lx-page, html[data-mode="sombre"] .seq-page { --c-info: #5b9cf0; --c-comm: #1fbf9f; --c-crea: #86c653; --c-secu: #a283ee; }
 html[data-mode="sombre"] .m-gratuit { --m: #3cc283; } html[data-mode="sombre"] .m-open { --m: #6d95f0; }
 html[data-mode="sombre"] .m-freemium { --m: #e9a23b; } html[data-mode="sombre"] .m-payant { --m: #ff5fb1; }
 html[data-mode="sombre"] .xp { --blue: #6fa8ee; --mint: #ff5fb1; --gold: #e6a63a; --violet: #a98be6; }

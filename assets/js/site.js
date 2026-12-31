@@ -36,15 +36,11 @@
   /* Regroupe les unités U1…U5 dans un même menu */
   const groups = [];
   const seq = { t: 'Unités', icon: 'seq', c: [] };
-  /* Grands concepts, ligne du temps, lexique, futurs métiers et liens : un seul menu « Ressources » */
-  const RESS = ['grands-concepts', 'ligne-du-temps', 'lexique', 'fiches-memo', 'futurs-metiers', 'liens-utiles'];
-  const ress = { t: 'Ressources', icon: 'book', c: [] };
   let planUnites = null;   // « Le plan des unités » : en tête du menu Unités
   NAV.forEach(n => {
     if (n.h === 'plan-des-unites') { planUnites = n; if (!groups.includes(seq)) groups.push(seq); }
     else if (/^u\d/.test(n.h)) { if (!groups.includes(seq)) groups.push(seq); seq.c.push(n); }
-    else if (RESS.includes(n.h)) { if (!ress.c.length) groups.push(ress); ress.c.push(n); }
-    else groups.push(Object.assign({ icon: n.h === 'index' ? 'home' : n.h.startsWith('mes-outils') ? 'tools' : n.h.startsWith('liens') ? 'link' : (n.h === 'lexique' || n.h === 'grands-concepts') ? 'book' : 'seq' }, n));
+    else groups.push(Object.assign({ icon: n.h === 'index' ? 'home' : n.h.startsWith('mes-outils') ? 'tools' : n.h === 'mes-ressources' ? 'book' : 'seq' }, n));
   });
 
   /* Symbole Lucide de chaque page dans les menus : jamais de logo ni d'icône d'app */
@@ -99,6 +95,7 @@
     'limites-de-lia': '<path d="M12 3v18M7 21h10M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/>',
     'ecrire-un-bon-prompt': '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
     'ia-et-mes-donnees': '<path d="M2 18v3a1 1 0 0 0 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4z"/><path d="M16.5 7.5h.01"/>',
+    'mes-ressources': '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
     'grands-concepts': '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>',
     'ligne-du-temps': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',
     'lexique': '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="m8 13 4-7 4 7M9.1 11h5.7"/>',
@@ -127,18 +124,18 @@
 
   const items = groups.map((g, i) => {
     const isCur = g.h ? contains(g, current) : g.c.some(k => contains(k, current)) || (g === seq && current === 'plan-des-unites');
-    const label = g.h === 'index' ? 'Accueil' : g.h && g.h.startsWith('mes-outils') ? 'Mes outils' : g.h === 'liens-utiles' ? 'Liens' : g.t;
+    const label = g.h === 'index' ? 'Accueil' : g.h && g.h.startsWith('mes-outils') ? 'Mes outils' : g.h === 'mes-ressources' ? 'Ressources' : g.t;
     if (!g.c) return `<li><a class="pill${isCur ? ' current' : ''}${g.h === 'index' ? ' accueil-btn' : ''}" href="${url(g.h)}"${g.h === 'index' ? ' title="Accueil"' : ''}>${icon(g.icon)}<span>${esc(label)}</span></a></li>`;
     const top = g.h ? [{ t: g.t, h: g.h }].concat([]) : [];
     const inner = g.h ? list([Object.assign({}, g)], 1) : g === seq ? panneau(g.c) : list(g.c, 1);
     const large = g === seq;
-    return `<li${large ? ' class="nav-large"' : ''}><button class="pill${isCur ? ' current' : ''}${g === ress ? ' accueil-btn" title="Ressources' : ''}" type="button" aria-expanded="false" aria-controls="dd${i}">${icon(g.icon)}<span>${esc(label)}</span>${chev}</button><div class="dropdown" id="dd${i}">${inner}</div></li>`;
+    return `<li${large ? ' class="nav-large"' : ''}><button class="pill${isCur ? ' current' : ''}${g.h === 'mes-ressources' ? ' accueil-btn" title="Ressources' : ''}" type="button" aria-expanded="false" aria-controls="dd${i}">${icon(g.icon)}<span>${esc(label)}</span>${chev}</button><div class="dropdown" id="dd${i}">${inner}</div></li>`;
   }).join('');
 
   const header = document.getElementById('site-header');
   if (header) {
     header.outerHTML = `<header class="site-header"><div class="header-inner">
-      <a class="brand" href="${root}index.html"><img src="${root}assets/img/logo.png" alt=""><span>Formation <b>numérique</b></span></a>
+      <a class="brand" href="${root}index.html" aria-label="Formation numérique, accueil"><img src="${root}assets/img/logo.png" alt=""><span>Formation <b>numérique</b></span></a>
       <button class="pill burger" type="button" aria-expanded="false" aria-controls="mainnav">${icon('menu')}<span>Menu</span></button>
       <nav class="mainnav" id="mainnav" aria-label="Navigation principale"><ul>${items}</ul></nav>
       <a class="pill pass-btn${current === 'mon-passeport-jedi' ? ' current' : ''}" href="${url('mon-passeport-jedi')}" aria-label="Mon passeport Jedi" title="Mon passeport Jedi"${current === 'mon-passeport-jedi' ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg></a>
@@ -932,24 +929,28 @@ document.querySelectorAll('.dispo').forEach(bloc => {
   }));
 });
 
-/* Accueil : retrouver le memoji caché à 4 endroits de la photo */
+/* Accueil : retrouver le memoji caché à 4 endroits de la photo. La consigne et le score tiennent dans un point d'info : on le touche pour l'ouvrir ou le fermer */
 document.querySelectorAll('[data-jeu]').forEach(photo => {
   const caches = [...photo.querySelectorAll('.cache')];
-  const score = photo.querySelector('.cache-score');
+  const score = photo.querySelector('.cache-score'), texte = score.querySelector('.cs-t');
   const trouves = new Set();
   const minuteurs = new Map();
   const total = caches.length;
+  const ouvrir = o => {
+    score.classList.toggle('ouvert', o); score.setAttribute('aria-expanded', String(o));
+    if (o) score.removeAttribute('aria-label'); else score.setAttribute('aria-label', 'Info sur la photo');
+  };
   function maj() {
     if (trouves.size === total) {
-      score.innerHTML = '🎉 Bravo, tu m’as trouvé <b>' + total + '/' + total + '</b> · Rejouer';
-      score.classList.add('gagne');
+      texte.innerHTML = '🎉 Bravo, tu m’as trouvé <b>' + total + '/' + total + '</b> · Rejouer';
+      score.classList.add('gagne'); ouvrir(true);
       caches.forEach(c => { clearTimeout(minuteurs.get(c)); c.classList.add('vu', 'coucou'); });
     } else {
-      score.innerHTML = (trouves.size ? '🔎 Encore ! Retrouve M. François ' : '👀 Balaie la photo : retrouve M. François ') + '<b>' + trouves.size + '/' + total + '</b>';
+      texte.innerHTML = (trouves.size ? '🔎 Encore ! Retrouve M. François ' : '👀 Balaie la photo : retrouve M. François ') + '<b>' + trouves.size + '/' + total + '</b>';
     }
   }
   function chercher(e) {
-    if (trouves.size === total) return;
+    if (trouves.size === total || score.contains(e.target)) return;
     const r = photo.getBoundingClientRect();
     const x = e.clientX - r.left, y = e.clientY - r.top;
     caches.forEach((c, i) => {
@@ -970,11 +971,13 @@ document.querySelectorAll('[data-jeu]').forEach(photo => {
   photo.addEventListener('pointerleave', () => { if (trouves.size < total) caches.forEach(c => { clearTimeout(minuteurs.get(c)); minuteurs.delete(c); c.classList.remove('vu'); }); });
   score.addEventListener('click', e => {
     e.stopPropagation();
-    if (trouves.size < total) return;
-    trouves.clear(); score.classList.remove('gagne');
+    if (trouves.size < total) { ouvrir(!score.classList.contains('ouvert')); return; }
+    ouvrir(false); trouves.clear(); score.classList.remove('gagne');
     caches.forEach(c => c.classList.remove('vu', 'coucou'));
     maj();
   });
+  document.addEventListener('click', e => { if (trouves.size < total && !photo.contains(e.target)) ouvrir(false); });
+  maj();
 });
 
 /* ===== Étapes glissables (carrousel) ===== */

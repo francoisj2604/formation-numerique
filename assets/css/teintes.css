@@ -1,7 +1,7 @@
 /* Généré par teintes_css.py : ne pas modifier à la main. Rosés décalés vers la couleur de chaque unité. */
 .teinte-info { --ah: 214; }
 .teinte-comm { --ah: 169; }
-.teinte-crea { --ah: 18; }
+.teinte-crea { --ah: 95; }
 .teinte-secu { --ah: 260; }
 :where(html.teintee:not([data-mode="sombre"])) .dropdown { box-shadow: 0 24px 60px hsl(calc(var(--ah) + -11) 50% 16% / .18); }
 :where(html.teintee:not([data-mode="sombre"])) .cover { background: linear-gradient(120deg, hsl(calc(var(--ah) + -1) 69% 90%), #e9e0ff) center / cover no-repeat; }
@@ -735,6 +735,7 @@ html.teintee[data-mode="sombre"]:root .ch-choix [aria-pressed="true"] { backgrou
 :where(html.teintee[data-mode="sombre"]) #ta-detail::backdrop { background: hsl(calc(var(--ah) + -11) 50% 8% / 0.4); }
 :where(html.teintee[data-mode="sombre"]) #ta-detail .member { border: 1px solid hsl(calc(var(--ah) + -13) 25% 27%); }
 html.teintee[data-mode="sombre"] .vz-tab-fus { background: linear-gradient(90deg, transparent, hsl(calc(var(--ah) + 0) 75% 51% / .13) 20%, hsl(calc(var(--ah) + 0) 75% 51% / .13) 80%, transparent); }
+html.teintee[data-mode="sombre"] .cache-score:not(.ouvert) .cs-i { color: hsl(calc(var(--ah) + -0) 85% 35%); }
 html.teintee[data-mode="sombre"] .xp { --mint: hsl(calc(var(--ah) + 4) 100% 69%); }
 html.teintee[data-mode="sombre"] .ia-actif em, html.teintee[data-mode="sombre"] .ia-types em { color: hsl(calc(var(--ah) + 4) 82% 81%); }
 html.teintee[data-mode="sombre"] .ia-chips li { color: hsl(calc(var(--ah) + 4) 82% 81%); }
