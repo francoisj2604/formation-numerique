@@ -599,7 +599,7 @@ details.fiche { scroll-margin-top: 90px; }
 .rech { position: fixed; inset: 0; z-index: 200; display: flex; justify-content: center; align-items: flex-start; padding: 9vh 16px 16px; }
 .rech[hidden] { display: none; }
 .rech-fond { position: absolute; inset: 0; background: rgba(40, 15, 35, .28); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: rech-fondu .2s ease-out; }
-.rech-panneau { position: relative; width: min(680px, 100%); max-height: 78vh; display: flex; flex-direction: column; background: rgba(255, 255, 255, .97); border: 1px solid #fff; border-radius: 24px; box-shadow: 0 30px 80px rgba(60, 20, 50, .28); overflow: hidden; animation: pop .2s ease-out; }
+.rech-panneau { position: relative; width: min(680px, 100%); max-height: min(78vh, calc(var(--visible, 100vh) - 9vh - 12px)); display: flex; flex-direction: column; background: rgba(255, 255, 255, .97); border: 1px solid #fff; border-radius: 24px; box-shadow: 0 30px 80px rgba(60, 20, 50, .28); overflow: hidden; animation: pop .2s ease-out; }
 @keyframes rech-fondu { from { opacity: 0; } }
 .rech-barre { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid #f0e6ee; }
 .rech-barre svg { width: 22px; height: 22px; color: var(--accent); flex: none; }
@@ -620,7 +620,7 @@ details.fiche { scroll-margin-top: 90px; }
 html.rech-ouverte { overflow: hidden; }
 .rech-flash { animation: rech-flash 2.4s ease-out; }
 @keyframes rech-flash { 0%, 35% { box-shadow: 0 0 0 4px var(--accent), var(--shadow-s); } 100% { box-shadow: var(--shadow-s); } }
-@media (max-width: 900px) { .rech { padding-top: 12px; } .rech-panneau { max-height: 88vh; } }
+@media (max-width: 900px) { .rech { padding-top: 12px; } .rech-panneau { max-height: min(88vh, calc(var(--visible, 100vh) - 24px)); } }
 @media (max-width: 480px) { .header-inner { gap: 10px; } .burger span { display: none; } .burger, .search-btn { padding: 10px; } .brand { font-size: calc(17px * var(--tx, 1)); } }
 .tile-icon { flex: none; width: 40px; height: 40px; border-radius: 22%; object-fit: cover; box-shadow: 0 3px 10px rgba(0,0,0,.12); }
 .tile:has(.tile-icon) > span:not(.arrow) { margin-right: auto; }

@@ -9,7 +9,7 @@
   /* Filet de sécurité : si une page n'a pas les lignes du mode sombre dans <head>, on les ajoute ici. */
   if (!document.documentElement.classList.contains('mode-ok')) {
     const lien = document.createElement('link');
-    lien.rel = 'stylesheet'; lien.href = root + 'assets/css/sombre.css';
+    lien.rel = 'stylesheet'; lien.href = root + 'assets/css/sombre.css?v=a94d2db8';
     document.head.appendChild(lien);
     let m = null;
     try { m = localStorage.getItem('fn-mode'); } catch (e) {}
@@ -1377,7 +1377,7 @@ const REALISE_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQTZJ_WxjLd
 /* ---------- Suivi Académie Jedi ----------
    Adresse du script Google (…/exec). Vide = aucune connexion : tout reste sur l'appareil. */
 window.SUIVI_URL = 'https://script.google.com/macros/s/AKfycbxg_KFZkWjL4S1c9dyBtcdojJvR3hNdA5XbU6AJY-Sl9kYi_BYWEpdLlJg4UxQnn0qF/exec';
-(function () { const c = document.createElement('script'); c.src = (document.body.dataset.root || '') + 'assets/js/chasse.js'; document.addEventListener('DOMContentLoaded', () => document.body.append(c)); })();
+(function () { const c = document.createElement('script'); c.src = (document.body.dataset.root || '') + 'assets/js/chasse.js?v=e549bd44'; document.addEventListener('DOMContentLoaded', () => document.body.append(c)); })();
 
 /* ---------- Barre du haut : capsule de verre et bulle liquide, sur toute la barre ----------
    La bulle fuchsia reste sur l'élément actif : elle ne glisse que si un menu s'ouvre ou au doigt, jamais au simple survol.
@@ -1434,8 +1434,8 @@ window.SUIVI_URL = 'https://script.google.com/macros/s/AKfycbxg_KFZkWjL4S1c9dyBt
 document.addEventListener('DOMContentLoaded', () => {
   const p = document.body.dataset.page, racine = document.body.dataset.root || '';
   if (!p || ['parents', 'contact', 'espace-enseignant-jedi'].includes(p) || window.top !== window) return;
-  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = racine + 'assets/css/assistant.css';
-  const c = document.createElement('script'); c.src = racine + 'assets/js/assistant.js';
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = racine + 'assets/css/assistant.css?v=b561b53c';
+  const c = document.createElement('script'); c.src = racine + 'assets/js/assistant.js?v=2d9a763a';
   l.onload = () => document.body.append(c); document.head.append(l);
 });
 
@@ -1917,6 +1917,12 @@ window.Volets = (function () {
   return { ouvrir };
 })();
 
+/* iPad : hauteur vraiment visible quand le clavier est ouvert (résultats de la recherche ; pour l'assistant, voir assistant.js) */
+if (window.visualViewport) {
+  const vu = () => { const v = window.visualViewport; if (v.scale < 1.05) document.documentElement.style.setProperty('--visible', Math.round(v.height) + 'px'); };
+  window.visualViewport.addEventListener('resize', vu); vu();
+}
+
 /* Impression : les images pas encore affichées sont chargées avant */
 window.addEventListener('beforeprint', () => document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; }));
 
@@ -1926,7 +1932,8 @@ window.Films = f => {
   v.controls = false; /* la barre de lecture n'apparaît qu'au lancement */
   b.addEventListener('click', () => { v.play().catch(() => {}); v.focus({ preventScroll: true }); });
   v.addEventListener('play', () => { b.hidden = true; err.hidden = true; v.controls = true; });
-  v.addEventListener('ended', () => { b.hidden = false; });
+  /* fin : on revient à l'image de départ, sans les commandes de Safari sous notre bouton */
+  v.addEventListener('ended', () => { if (v.webkitDisplayingFullscreen) v.webkitExitFullscreen(); v.controls = false; v.load(); b.hidden = false; });
   v.addEventListener('error', () => { err.hidden = false; b.hidden = false; });
   document.addEventListener('click', () => setTimeout(() => { if (!v.paused && !v.getClientRects().length) v.pause(); }, 60));
 };

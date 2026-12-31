@@ -341,7 +341,7 @@
   const chargerJsPdf = () => jspdfPret || (jspdfPret = new Promise((ok, ko) => {
     if (window.jspdf) return ok();
     const s = document.createElement('script');
-    s.src = (document.body.dataset.root || '../') + 'assets/js/vendor/jspdf-autotable.min.js';
+    s.src = (document.body.dataset.root || '../') + 'assets/js/vendor/jspdf-autotable.min.js?v=0f79c3f6';
     s.onload = () => ok(); s.onerror = () => { jspdfPret = null; ko(); };
     document.head.appendChild(s);
   }));

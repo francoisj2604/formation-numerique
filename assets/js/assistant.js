@@ -93,7 +93,7 @@
   /* ---------- Lexique ---------- */
   let LX = [];
   const prepareLexique = () => { LX = (window.LX_MOTS || []).map(x => ({ x, n: [x.m, ...x.m.split(/[(),/]/)].map(norm).filter(Boolean).map(s => s.split(' ').map(rac).join(' ')) })); };
-  const lexique = () => LX.length ? Promise.resolve() : new Promise(ok => { const fin = () => { prepareLexique(); ok(); }; if (window.LX_MOTS) return fin(); const s = document.createElement('script'); s.src = racine + 'assets/js/lexique-data.js'; s.onload = s.onerror = fin; document.head.append(s); });
+  const lexique = () => LX.length ? Promise.resolve() : new Promise(ok => { const fin = () => { prepareLexique(); ok(); }; if (window.LX_MOTS) return fin(); const s = document.createElement('script'); s.src = racine + 'assets/js/lexique-data.js?v=fbddd36c'; s.onload = s.onerror = fin; document.head.append(s); });
   function definition(q) {
     const n = norm(q), veut = /\b(c est quoi|qu est ce qu|que veut dire|ca veut dire|signifie|definition|defini|qu appelle t on)\b/.test(n);
     const c = n.replace(/\b(c est quoi|qu est ce que c est|qu est ce qu(e|un|une)?|que veut dire|ca veut dire quoi|ca veut dire|que signifie|quelle est la|definition|le mot|definis)\b/g, ' ').trim().replace(/^(un|une|le|la|les|l|d|de|du|des)\s+/, '').replace(/^(un|une|le|la|les|l|d|de|du|des)\s+/, '').trim();
@@ -161,9 +161,20 @@
   async function demande(q) {
     q = q.trim(); if (!q) return; champ.value = ''; dit('moi', `<p>${esc(q)}</p>`);
     const r = ecrit(); fil.scrollTop = fil.scrollHeight;
-    await Promise.all([charge(), pause(1100)]); const rep = I.length ? repond(q) : null; montreRep(r, rep ? rep.html : '<p>Je n’arrive pas à lire les pages du site. Vérifie ta connexion Internet, puis recommence.</p>', rep && rep.type); if (!I.length) { I = prepa = null; } const m = r.previousElementSibling; fil.scrollTop = m.offsetTop - fil.offsetTop - 8;
+    await Promise.all([charge(), pause(1100)]); const rep = I.length ? repond(q) : null; montreRep(r, rep ? rep.html : '<p>Je n’arrive pas à lire les pages du site. Vérifie ta connexion Internet, puis recommence.</p>', rep && rep.type); if (!I.length) { I = prepa = null; } const m = r.previousElementSibling; fil.scrollTop = m.offsetTop - 8;
   }
-  const montre = o => { boite.hidden = !o; ouvre.hidden = o; if (o) { charge(); if (!fil.children.length) accueil(); champ.focus({ preventScroll: true }); } else ouvre.focus(); };
+  /* iPad : le clavier recouvre le bas de l'écran sans rétrécir la page. La fenêtre se place alors dans la partie encore visible. */
+  const tactile = matchMedia('(pointer: coarse)').matches, vv = window.visualViewport;
+  const clavier = () => {
+    const o = !!vv && !boite.hidden && document.activeElement === champ && vv.scale < 1.05 && document.documentElement.clientHeight - vv.height > 40;
+    boite.classList.toggle('clavier', o);
+    const h = o && Math.min(560, Math.round(vv.height - 16));
+    Object.assign(boite.style, o ? { top: Math.round(vv.offsetTop + vv.height - 8 - h) + 'px', bottom: 'auto', height: h + 'px' } : { top: '', bottom: '', height: '' });
+    if (o && fil.querySelector('.moi')) fil.scrollTop = fil.scrollHeight;
+  };
+  if (vv) ['resize', 'scroll'].forEach(t => vv.addEventListener(t, clavier));
+  champ.addEventListener('focus', clavier); champ.addEventListener('blur', () => setTimeout(clavier, 60));
+  const montre = o => { boite.hidden = !o; ouvre.hidden = o; if (o) { charge(); if (!fil.children.length) accueil(); (tactile ? fil : champ).focus({ preventScroll: true }); } else ouvre.focus(); }; // au doigt, le clavier attend qu'on touche le champ
   ouvre.onclick = () => montre(true); boite.querySelector('.as-x').onclick = () => montre(false);
   const pied = (document.querySelector('.footer-contact') || document.body).closest('footer') || document.querySelector('#site-footer');
   const taille = () => {
@@ -173,5 +184,5 @@
   addEventListener('scroll', taille, { passive: true }); addEventListener('resize', taille); new ResizeObserver(taille).observe(document.body); taille();
   boite.addEventListener('keydown', e => { if (e.key === 'Escape') montre(false); });
   fil.addEventListener('click', e => { const b = e.target.closest('.as-idees button'); if (b) demande(b.textContent); });
-  boite.querySelector('form').addEventListener('submit', e => { e.preventDefault(); demande(champ.value); });
+  boite.querySelector('form').addEventListener('submit', e => { e.preventDefault(); if (!champ.value.trim()) return; if (tactile) champ.blur(); demande(champ.value); }); // au doigt, le clavier se referme pour laisser lire la réponse
 })();

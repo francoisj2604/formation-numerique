@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- Questions et corrections : fichiers chargés seulement ici, une fois la page ouverte ---------- */
   const charger = f => new Promise((oui, non) => { const s = document.createElement('script'); s.src = '../assets/js/' + f; s.onload = oui; s.onerror = () => { s.remove(); non(); }; document.head.append(s); });
   async function corriges() {
-    try { if (!window.EVALUATIONS) await charger('evaluations.js'); if (!window.Corriges) await charger('corriges.js'); }
+    try { if (!window.EVALUATIONS) await charger('evaluations.js?v=d9ff2f7d'); if (!window.Corriges) await charger('corriges.js?v=12d14bae'); }
     catch (e) { const d = z.querySelector('.ens-corr'); if (d) d.innerHTML = '<p class="ens-vide">La liste ne s’ouvre pas. Vérifie le réseau, puis touche « Actualiser ».</p>'; return; }
     const d = z.querySelector('.ens-corr'); if (!d) return;
     Corriges.monter(d, { unites: UNITES, unite: V.corr || V.unite, choisi: u => { V.corr = u; garder(VUE, V); },

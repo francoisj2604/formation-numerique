@@ -21,6 +21,9 @@ body:has(.aa-lecteur) .as-ouvre { bottom: 92px; } body:has(.aa-lecteur) .as { bo
 .as form { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--as-l); }
 .as form input { flex: 1; min-width: 0; min-height: 48px; padding: 0 16px; border: 1px solid #8d8794; border-radius: 24px; background: var(--as-f); color: var(--as-t); font-family: inherit; }
 .as form .btn { min-height: 48px; margin: 0; padding: 0 18px; }
+/* Clavier de l'iPad ouvert : en-tête réduit, la place va à la conversation */
+.as.clavier { z-index: 1200; border-radius: 22px; animation: none; } .as.clavier > header { grid-template-columns: 36px minmax(0, 1fr) 44px; padding: 3px 14px; } .as.clavier > header img { width: 36px; height: 38px; } .as.clavier > header p { display: none; }
+.as.clavier .as-fil { padding: 12px 16px; } .as.clavier form { padding: 8px 14px; }
 .as :focus-visible, .as-ouvre:focus-visible { outline: 3px solid var(--as-a); outline-offset: 2px; }
 @media (max-width: 520px) { .as { right: 8px; left: 8px; bottom: 8px; width: auto; height: calc(100dvh - 84px); } }
 @media (prefers-reduced-motion: reduce) { .as { animation: none; } }
