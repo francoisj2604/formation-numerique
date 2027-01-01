@@ -32,7 +32,7 @@
       surligner(id);
       $$('.mb-l', app).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === id)));
       const [fn, col] = D.fam[c.fam];
-      fiche.innerHTML = `<p class="mb-chip" style="--fam:${col}">${fn}</p><h4>${c.nom}</h4><p>${c.role}</p>${c.ex ? `<p class="mb-ex-t">Dans MakeCode :</p><div class="mk-prog">${c.ex}</div>` : ''}<p class="mb-face">Face ${c.face === 'avant' ? 'avant' : 'arrière'}</p>`;
+      fiche.innerHTML = `<p class="mb-chip" style="--fam:${col}">${fn}</p><h4>${c.nom}</h4><p>${c.role}</p>${c.ex ? `<p class="mb-ex-t">Dans MakeCode :</p>${c.ex}` : ''}<p class="mb-face">Face ${c.face === 'avant' ? 'avant' : 'arrière'}</p>`;
       if (!vus.includes(id)) { vus.push(id); ecrire(VUS, vus); }
       compter();
     };

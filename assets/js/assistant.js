@@ -93,7 +93,7 @@
   /* ---------- Lexique ---------- */
   let LX = [];
   const prepareLexique = () => { LX = (window.LX_MOTS || []).map(x => ({ x, n: [x.m, ...x.m.split(/[(),/]/)].map(norm).filter(Boolean).map(s => s.split(' ').map(rac).join(' ')) })); };
-  const lexique = () => LX.length ? Promise.resolve() : new Promise(ok => { const fin = () => { prepareLexique(); ok(); }; if (window.LX_MOTS) return fin(); const s = document.createElement('script'); s.src = racine + 'assets/js/lexique-data.js?v=fbddd36c'; s.onload = s.onerror = fin; document.head.append(s); });
+  const lexique = () => LX.length ? Promise.resolve() : new Promise(ok => { const fin = () => { prepareLexique(); ok(); }; if (window.LX_MOTS) return fin(); const s = document.createElement('script'); s.src = racine + 'assets/js/lexique-data.js?v=502262f1'; s.onload = s.onerror = fin; document.head.append(s); });
   function definition(q) {
     const n = norm(q), veut = /\b(c est quoi|qu est ce qu|que veut dire|ca veut dire|signifie|definition|defini|qu appelle t on)\b/.test(n);
     const c = n.replace(/\b(c est quoi|qu est ce que c est|qu est ce qu(e|un|une)?|que veut dire|ca veut dire quoi|ca veut dire|que signifie|quelle est la|definition|le mot|definis)\b/g, ' ').trim().replace(/^(un|une|le|la|les|l|d|de|du|des)\s+/, '').replace(/^(un|une|le|la|les|l|d|de|du|des)\s+/, '').trim();

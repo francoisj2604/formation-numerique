@@ -20,10 +20,6 @@
   const choisir = k => { montrer(k); history.replaceState(null, '', '#' + k); };
   T('.mo-onglets button').forEach(b => b.addEventListener('click', () => choisir(cle(b.dataset.unite))));
   T('.mo-pages button').forEach(b => b.addEventListener('click', () => choisir(b.dataset.fiche)));
-  T('.mo-voir').forEach(b => b.addEventListener('click', () => {
-    const p = b.nextElementSibling; p.hidden = !p.hidden;
-    b.setAttribute('aria-expanded', !p.hidden); b.textContent = p.hidden ? 'Voir les réponses' : 'Cacher les réponses';
-  }));
   document.addEventListener('input', e => { if (e.target.closest('.mo-fiche textarea')) ajuster(); });
   $('#mo-aller').addEventListener('click', () => { const n = fiche.querySelector('.mo-notes'); n.scrollIntoView({ block: 'start' }); n.querySelector('textarea').focus({ preventScroll: true }); });
   $('#mo-imprimer').addEventListener('click', async () => {

@@ -34,6 +34,11 @@ window.NAV = [
     "h": "pix-mon-parcours"
    },
    {
+    "t": "Mon bien-être numérique",
+    "m": "Mon bien-être",
+    "h": "bien-etre-numerique"
+   },
+   {
     "t": "Gérer mes applications",
     "m": "Mes applications",
     "h": "gerer-mes-applications",

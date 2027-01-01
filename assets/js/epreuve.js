@@ -294,7 +294,9 @@ window.Epreuve = (function () {
     return `<div class="ep-graphe"><p>${r.titre || 'Sans titre'}</p><svg viewBox="0 0 460 204" role="img" aria-label="Aperçu du graphique">${type ? g : '<text x="230" y="105" text-anchor="middle">Choisis un graphique</text>'}</svg></div>`;
   }
   const diapo = (e, r) => `<div class="ep-diapo" style="${r.couleurs || 'background:#fff;color:#1d1d1f'}" role="img" aria-label="Aperçu de la diapositive"><h4>${e.sujet}</h4><div>${r.texte || ''}</div><figure>${r.image || ''}</figure></div>`;
-  const prog = (L, f) => `<div class="ep-prog">${L.map((x, i) => f(x, i, `ep-b ep-b-${x[1]}`, `style="--n:${x[2] || 0}"`)).join('')}</div>`;
+  /* Sur la page micro:bit (makecode.js chargé) : de vrais blocs emboîtés. Ailleurs : des lignes simples. */
+  const MK = window.MkBlocs, bloc = t => MK ? MK.dedans(t) : t, entier = (t, ty) => MK ? MK.bloc(t, ty) : t;
+  const prog = (L, f, plein) => MK ? MK.html(L.map((x, i) => ({ t: plein ? plein(x) : x[0], n: x[2] || 0, type: x[1], ligne: (z, c, a) => f(x, i, c, a) }))) : `<div class="ep-prog">${L.map((x, i) => f(x, i, `ep-b ep-b-${x[1]}`, `style="--n:${x[2] || 0}"`)).join('')}</div>`;
   const SENS = [[0, -1], [1, 0], [0, 1], [-1, 0]], BLOCS = { a: 'avancer', d: 'tourner à droite', g: 'tourner à gauche', r: 'répéter 3 fois : avancer' };
   function rouler(e, p) {
     let [x, y, d] = e.dep; const pas = () => { x += SENS[d][0]; y += SENS[d][1]; return x >= 0 && y >= 0 && x < e.w && y < e.h && !e.murs.some(m => m[0] === x && m[1] === y); };
@@ -350,7 +352,7 @@ window.Epreuve = (function () {
     },
 
     bug: {
-      vue: (e, s, m) => aide('Touche la ligne qui contient l’erreur, puis choisis la correction.') + question(e.t) + `<div class="ep-duo"><div>${prog(e.lignes, (x, i, c, n) => `<button type="button" class="${c}" ${n} data-e="l${i}" aria-pressed="${s.l === i}">${x[0]}</button>`)}</div><div class="ep-champs"><div role="group" aria-label="Correction"><strong>${e.q || 'Que mets-tu à la place ?'}</strong>${m(e.o).map(j => `<button type="button" data-e="o${j}" aria-pressed="${s.c === j}">${e.o[j]}</button>`).join('')}</div></div></div>`,
+      vue: (e, s, m) => aide('Touche la ligne qui contient l’erreur, puis choisis la correction.') + question(e.t) + `<div class="ep-duo"><div>${prog(e.lignes, (x, i, c, n) => `<button type="button" class="${c}" ${n} data-e="l${i}" aria-pressed="${s.l === i}">${bloc(x[0])}</button>`)}</div><div class="ep-champs"><div role="group" aria-label="Correction"><strong>${e.q || 'Que mets-tu à la place ?'}</strong>${m(e.o).map(j => `<button type="button" data-e="o${j}" aria-pressed="${s.c === j}">${entier(e.o[j], e.lignes[e.faute][1])}</button>`).join('')}</div></div></div>`,
       clic(e, s, v) { s[v[0] === 'l' ? 'l' : 'c'] = +v.slice(1); },
       pret: (e, s) => s.l != null && s.c != null, juge: (e, s) => [s.l === e.faute, s.c === 0]
     },
@@ -358,7 +360,7 @@ window.Epreuve = (function () {
     blocs: {
       vue(e, s, m) {
         s.r = s.r || {}; const T = e.lignes.filter(x => x[3]), o = s.o == null ? (s.o = 0) : s.o, plat = T.flatMap((x, i) => x[3].map((t, j) => [i, j])), l = m(plat.map(([i, j]) => T[i][3][j])).map(q => plat[q]).filter(q => q[0] === o);
-        return aide('Touche un trou du programme, puis le bloc à y mettre. Tu peux changer d’avis.') + question(e.t) + `<div class="ep-duo"><div>${prog(e.lignes, (x, i, c, n) => { if (!x[3]) return `<span class="${c}" ${n}>${x[0]}</span>`; const k = T.indexOf(x); return `<button type="button" class="${c}" ${n} data-e="t${k}" aria-pressed="${o === k}">${x[0].replace('___', `<em${s.r[k] == null ? ' class="vide"' : ''}>${s.r[k] == null ? '?' : x[3][s.r[k]]}</em>`)}</button>`; })}</div><div class="ep-champs"><div role="group" aria-label="Blocs possibles"><strong>Pour le trou choisi</strong>${l.map(([, j]) => `<button type="button" data-e="o${j}" aria-pressed="${s.r[o] === j}">${T[o][3][j]}</button>`).join('')}</div></div></div>`;
+        return aide('Touche un trou du programme, puis le bloc à y mettre. Tu peux changer d’avis.') + question(e.t) + `<div class="ep-duo"><div>${prog(e.lignes, (x, i, c, n) => { if (!x[3]) return `<span class="${c}" ${n}>${bloc(x[0])}</span>`; const k = T.indexOf(x); return `<button type="button" class="${c}" ${n} data-e="t${k}" aria-pressed="${o === k}">${MK && x[0] === '___' && s.r[k] != null ? bloc(x[3][s.r[k]]) : x[0].replace('___', `<em${s.r[k] == null ? ' class="vide"' : ''}>${s.r[k] == null ? '?' : x[3][s.r[k]]}</em>`)}</button>`; }, x => { const k = T.indexOf(x); return x[3] && s.r[k] != null ? x[0].replace('___', x[3][s.r[k]]) : x[0]; })}</div><div class="ep-champs"><div role="group" aria-label="Blocs possibles"><strong>Pour le trou choisi</strong>${l.map(([, j]) => `<button type="button" data-e="o${j}" aria-pressed="${s.r[o] === j}">${T[o][0] === '___' ? entier(T[o][3][j], T[o][1]) : T[o][3][j]}</button>`).join('')}</div></div></div>`;
       },
       clic(e, s, v) { const n = +v.slice(1), N = e.lignes.filter(x => x[3]).length; if (v[0] === 't') { s.o = n; return; } const neuf = s.r[s.o] == null; s.r[s.o] = n; if (neuf) for (let i = 0; i < N; i++) if (s.r[i] == null) { s.o = i; break; } },
       pret: (e, s) => !!s.r && e.lignes.filter(x => x[3]).every((x, i) => s.r[i] != null), juge: (e, s) => e.par.map(l => l.every(i => s.r[i] === 0))

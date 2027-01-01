@@ -9,7 +9,7 @@
   /* Filet de sécurité : si une page n'a pas les lignes du mode sombre dans <head>, on les ajoute ici. */
   if (!document.documentElement.classList.contains('mode-ok')) {
     const lien = document.createElement('link');
-    lien.rel = 'stylesheet'; lien.href = root + 'assets/css/sombre.css?v=a94d2db8';
+    lien.rel = 'stylesheet'; lien.href = root + 'assets/css/sombre.css?v=0434b830';
     document.head.appendChild(lien);
     let m = null;
     try { m = localStorage.getItem('fn-mode'); } catch (e) {}
@@ -56,6 +56,7 @@
     'mes-identifiants': '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c.6-1.3 1.7-2 3-2s2.4.7 3 2"/><path d="M15 10h4M15 14h4"/>',
     'comment-utiliser-mon-ipad': '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/>',
     'a-la-decouverte-du-clavier': '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/>',
+    'bien-etre-numerique': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/><path d="M3.2 12H9l1-2 2 4.5 2-5 1.5 2.5h5.3"/>',
     'pix-mon-parcours': '<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
     'gerer-mes-applications': '<path d="M12 2 2 7l10 5 10-5z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/>',
     'la-digitale': '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>',
@@ -107,14 +108,26 @@
   const PAGE_DEF = '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>';
   const pageIc = h => `<span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PAGE_IC[h] || PAGE_DEF}</svg></span>`;
 
+  /* Pages essentielles et pages bonus des unités (référentiel FMTTN, 1re secondaire, et choix du professeur).
+     Toute page d'une unité est essentielle, sauf celles de cette liste. Les pages à badge doivent garder le même statut que BONUS dans jedi.js. */
+  const PAGES_BONUS = ['travailler-a-plusieurs', 'impact-ecologique', 'premiers-pas-tableur', 'presenter-avec-keynote', 'gratuit-ou-payant', 'stop-motion', 'dessiner-avec-du-code'];
+  const statutPage = h => seq.c.some(u => (u.c || []).some(p => p.h === h)) ? (PAGES_BONUS.includes(h) ? 'bonus' : 'essentiel') : '';
+  const SIGNE = {
+    essentiel: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+    bonus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+  };
+  const marque = (st, t) => `<span class="jd-genre${st === 'bonus' ? ' bonus' : ''}">${SIGNE[st]}${t}</span>`;
+  const etoileMenu = h => statutPage(h) === 'essentiel' ? `<i class="nu-ess">${SIGNE.essentiel}<span class="sr-only"> (page essentielle)</span></i>` : '';
+  window.PagesUnites = { statut: statutPage, marque };
+
   const list = (nodes, lvl) => '<ul>' + nodes.map(n =>
     `<li class="lvl${lvl}"><a href="${url(n.h)}"${n.h === current ? ' class="current" aria-current="page"' : ''}>${pageIc(n.h)}<span>${esc(n.m || n.t).replace(/ ([?!])/g, '\u00a0$1')}</span></a>${n.c ? list(n.c, lvl + 1) : ''}</li>`
   ).join('') + '</ul>';
 
   /* Menu « Unités » : une colonne par unité en paysage ; en portrait, on déplie une unité à la fois */
-  const lien = (n, extra) => `<a href="${url(n.h)}"${extra || ''}${n.h === current ? ' aria-current="page"' : ''}>${pageIc(n.h)}<span>${esc(n.m || n.t).replace(/ ([?!])/g, '\u00a0$1')}</span></a>`;
+  const lien = (n, extra) => `<a href="${url(n.h)}"${extra || ''}${n.h === current ? ' aria-current="page"' : ''}>${pageIc(n.h)}<span>${esc(n.m || n.t).replace(/ ([?!])/g, '\u00a0$1')}</span>${etoileMenu(n.h)}</a>`;
   const cls = (n, k) => ` class="${k}${n.h === current ? ' current' : ''}"`;
-  const panneau = nodes => (planUnites ? `<div class="nu-plan"><a href="${url(planUnites.h)}"${cls(planUnites, '')}${planUnites.h === current ? ' aria-current="page"' : ''}>${pageIc(planUnites.h)}<span>${esc(planUnites.t)}<small>Comment les cinq unités sont reliées</small></span></a></div>` : '') + '<ul class="nu">' + nodes.map(n => {
+  const panneau = nodes => (planUnites ? `<div class="nu-plan"><a href="${url(planUnites.h)}"${cls(planUnites, '')}${planUnites.h === current ? ' aria-current="page"' : ''}>${pageIc(planUnites.h)}<span>${esc(planUnites.t)}<small>Comment les cinq unités sont reliées</small></span></a><p class="nu-leg"><i class="nu-ess">${SIGNE.essentiel}</i>Page essentielle</p></div>` : '') + '<ul class="nu">' + nodes.map(n => {
     const [, code, titre] = (n.m || n.t).match(/^(U\d)\s*-\s*(.*)$/) || [null, '', n.m || n.t];
     const ouvert = contains(n, current);
     const nom = `${pageIc(n.h)}<span>${code ? `<b>${code}</b>` : ''}${esc(titre)}</span>`;
@@ -355,6 +368,22 @@ function barreEtapes(i, noms, attr) {
     + b(noms[i + 1], 'suiv', 'Étape suivante');
 }
 
+/* ---------- Page essentielle ou bonus ----------
+   Sur la page d'activité : à côté du fil d'Ariane. Sur la page d'une unité : sur chaque carte, avec le compte au-dessus. */
+document.addEventListener('DOMContentLoaded', () => {
+  const PU = window.PagesUnites, ici = document.body.dataset.page; if (!PU) return;
+  const st = PU.statut(ici), fil = document.querySelector('main .hero .crumbs');
+  if (st && fil) fil.insertAdjacentHTML('beforeend', PU.marque(st, st === 'bonus' ? 'Page bonus' : 'Page essentielle'));
+  const bloc = /^u\d-/.test(ici || '') && document.getElementById('pages'); if (!bloc) return;
+  const n = { essentiel: 0, bonus: 0 };
+  bloc.querySelectorAll('.seq-act').forEach(c => {
+    const s = PU.statut((c.getAttribute('href') || '').replace('.html', '')), v = c.querySelector('.seq-act-vis'); if (!s || !v || v.querySelector('.un-tag')) return;
+    n[s]++; v.insertAdjacentHTML('beforeend', PU.marque(s, s === 'bonus' ? 'Bonus' : 'Essentiel'));
+  });
+  const pl = (k, a, b) => `${k} ${k > 1 ? b : a}`;
+  bloc.querySelector('.section-head').insertAdjacentHTML('afterend', `<p class="un-statuts"><span>${PU.marque('essentiel', pl(n.essentiel, 'page essentielle', 'pages essentielles'))}<span>à faire en 1<sup>re</sup> année</span></span>${n.bonus ? `<span>${PU.marque('bonus', pl(n.bonus, 'page bonus', 'pages bonus'))} pour aller plus loin</span>` : ''}</p>`);
+});
+
 /* ---------- Parcours essentiel ----------
    Le menu des parties est partagé en deux : ce qu'il faut faire, puis « Pour approfondir ».
    PARCOURS : page: [durée estimée en minutes (0 = deux séances), 'parties essentielles'] ; la vidéo et l'évaluation s'ajoutent seules.
@@ -391,7 +420,7 @@ function barreEtapes(i, noms, attr) {
     'mes-droits-en-ligne': [30, 'droits retirer expression jeu'],
     'netiquette': [30, 'definition ou regles malentendus pourquoi questions'],
     'presenter-avec-keynote': [0, 'preparer diapos animer app oral mission'],
-    'tailles-de-fichiers': [30, 'bit octet unites tailles calculer']
+    'tailles-de-fichiers': [35, 'bit octet unites tailles calculer supports']
   };
   const page = document.body.dataset.page, P = PARCOURS[page], nav = document.querySelector('.ar-onglets, .xp-tabs, .guide-menu'); if (!P || !nav) return;
   const CLE = 'fn-parcours', tout = () => { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } };
@@ -399,7 +428,7 @@ function barreEtapes(i, noms, attr) {
   const E = ['intro-video', ...P[1].split(' '), 'evaluation'].filter(bouton), partie = id => document.getElementById(id) || document.querySelector(`section[data-theme="${id}"]`);
   const autres = B.filter(b => !E.includes(cle(b)));
   const groupe = (cl, titre) => { const g = document.createElement('div'); g.className = 'pc-g ' + cl; g.setAttribute('role', 'group'); g.setAttribute('aria-label', titre); g.innerHTML = `<p class="pc-t"><strong>${titre}</strong> <span></span> <em></em></p><div class="pc-b"></div>`; return g; };
-  const g1 = groupe('pc-ess', 'Parcours essentiel'), g2 = groupe('pc-plus', 'Pour approfondir');
+  const g1 = groupe('pc-ess', window.PagesUnites && PagesUnites.statut(page) === 'bonus' ? 'Parcours de la page' : 'Parcours essentiel'), g2 = groupe('pc-plus', 'Pour approfondir');
   const numero = b => b.querySelector(':scope > span, :scope > b');
   E.forEach((id, i) => {
     const b = bouton(id), n = document.createElement('span'), t = partie(id)?.querySelector(':scope > h2 > span'); n.className = 'pc-n';
@@ -1435,7 +1464,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const p = document.body.dataset.page, racine = document.body.dataset.root || '';
   if (!p || ['parents', 'contact', 'espace-enseignant-jedi'].includes(p) || window.top !== window) return;
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = racine + 'assets/css/assistant.css?v=b561b53c';
-  const c = document.createElement('script'); c.src = racine + 'assets/js/assistant.js?v=2d9a763a';
+  const c = document.createElement('script'); c.src = racine + 'assets/js/assistant.js?v=61960a9e';
   l.onload = () => document.body.append(c); document.head.append(l);
 });
 

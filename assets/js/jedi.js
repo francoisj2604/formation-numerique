@@ -57,9 +57,9 @@
     'les-formats-de-fichiers': { titre: 'Formats et logiciels', u: 'U1', ev: true, quiz: [['fm-eval', 'L’évaluation', '#fm-eval']] },
     'explorateur-dinternet': { titre: 'Le réseau internet', u: 'U1', ev: true, quiz: [['xp-eval', 'L’évaluation', '#xp-eval']] }
   };
-  /* Bonus : choix du professeur (28/12/2026). Tous les autres badges sont essentiels, y compris info/intox et la série IA.
+  /* Bonus : choix du professeur (28/12/2026, tailles-de-fichiers essentiel depuis le 01/01/2027). Tous les autres badges sont essentiels, y compris info/intox et la série IA.
      Même liste dans suivi-jedi/Code.gs. */
-  const BONUS = ['tailles-de-fichiers', 'travailler-a-plusieurs', 'impact-ecologique', 'premiers-pas-tableur', 'presenter-avec-keynote', 'gratuit-ou-payant'];
+  const BONUS = ['travailler-a-plusieurs', 'impact-ecologique', 'premiers-pas-tableur', 'presenter-avec-keynote', 'gratuit-ou-payant'];
   BONUS.forEach(s => { EPREUVES[s].bonus = true; });
   const ETOILE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
   const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';

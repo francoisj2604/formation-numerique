@@ -2157,6 +2157,27 @@ html[data-mode="sombre"] body::before {
 :where(html[data-mode="sombre"]) .archi .mu-3d button { background: rgba(43, 43, 43, 0.85); color: #f471bc; }
 :where(html[data-mode="sombre"]) .mu-aide { color: #b5b1b9; }
 :where(html[data-mode="sombre"]) .mu-cmp select { background: #2b2b2b; color: #e5e5e6; }
+:where(html[data-mode="sombre"]) :is(.bn-choix, .bn-liste) button[aria-pressed="true"] { color: #ffffff; }
+:where(html[data-mode="sombre"]) .bn-page :is(.bn-choix, .bn-liste) button[aria-pressed="true"] > span:first-child { background: #2b2b2b; color: #f273bb; }
+:where(html[data-mode="sombre"]) .bn-filtres button[aria-pressed="true"] { color: #ffffff; }
+:where(html[data-mode="sombre"]) .bn-filtres button[aria-pressed="true"] span { color: #ffffff; }
+:where(html[data-mode="sombre"]) .bn-act figure { background: #2b2b2b; }
+:where(html[data-mode="sombre"]) .nu-ess { background: #ffe08a; color: #f7d06e; }
+:where(html[data-mode="sombre"]) mk-blocs > svg path:not(.mk-sel) { stroke: rgba(255, 255, 255, 0.28); }
+:where(html[data-mode="sombre"]) .mk-sel { stroke: #f7d76e; }
+:where(html[data-mode="sombre"]) mk-blocs > .mk-l,
+:where(html[data-mode="sombre"]) .fq mk-blocs > button.mk-l,
+:where(html[data-mode="sombre"]) .archi mk-blocs > button.mk-l { color: #ffffff; }
+:where(html[data-mode="sombre"]) .mk-val,
+:where(html[data-mode="sombre"]) .mk-l em { background: #2b2b2b; color: #e5e5e6; }
+:where(html[data-mode="sombre"]) .mk-choix { border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(0, 0, 0, 0.1); color: #ffffff; }
+:where(html[data-mode="sombre"]) .mk-rond { border: 1px solid rgba(255, 255, 255, 0.14); color: #ffffff; }
+:where(html[data-mode="sombre"]) .mk-hexa { background: rgba(0, 0, 0, 0.4); }
+:where(html[data-mode="sombre"]) .mk-led i { background: rgba(0, 0, 0, 0.28); }
+:where(html[data-mode="sombre"]) .mk-led i.on { background: #2b2b2b; }
+:where(html[data-mode="sombre"]) .fq .ep-champs button[aria-pressed="true"]:has(mk-blocs) { background: var(--accent-soft, #2a3d17); box-shadow: 0 0 0 3px var(--accent-dark, #000000); }
+:where(html[data-mode="sombre"]) .fc-cours .fc-menu i.nu-ess,
+:where(html[data-mode="sombre"]) .fc-cours .fc-menu i.nu-ess svg { color: #f7d06e; }
 :where(html[data-mode="sombre"]) .page-jump a { background: rgba(43, 43, 43, 0.8); border: 1px solid rgba(255, 255, 255, 0.09); }
 :where(html[data-mode="sombre"]) .page-jump a:hover { color: #ffffff; }
 :where(html[data-mode="sombre"]) .student .pic img { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.304)); }
