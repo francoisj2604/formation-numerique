@@ -299,7 +299,7 @@ ${actif ? '' : '<p class="jd-aide jd-bientot">La connexion n’est pas encore ac
   function etatEnvoi(racine) { /* l'élève sait toujours si son professeur reçoit ses résultats */
     if (!window.SUIVI_URL) return '';
     const s = suivi(), lien = t => `<a class="btn" href="${racine}pages/mon-passeport-jedi.html">${t}</a>`;
-    if (!s) return `<div class="jd-envoi non"><p><strong>Tu n’es pas connecté.</strong> Ton professeur ne voit pas encore tes résultats. Connecte-toi avec ton code : ce que tu as déjà fait sera envoyé aussi.</p>${lien('Me connecter')}</div>`;
+    if (!s) return `<div class="jd-envoi non"><p><strong>Tu n’es pas connecté.</strong> Le badge est réservé aux élèves de 1<sup>re</sup> année connectés avec leur code. Ce que tu as déjà fait sera envoyé aussi.</p>${lien('Me connecter')}</div>`;
     if (s.err) return `<div class="jd-envoi non"><p><strong>Tes derniers résultats ne sont pas encore envoyés.</strong> Ils restent sur cet iPad.</p>${lien('Voir mon passeport')}</div>`;
     return `<p class="jd-envoi oui">✓ Connecté : ton professeur reçoit tes résultats.</p>`;
   }
@@ -320,18 +320,22 @@ ${actif ? '' : '<p class="jd-aide jd-bientot">La connexion n’est pas encore ac
       const fini = faits === r.length, niv = fini ? niveauEntrainement(bons, total) : null;
       if (faits && window.SUIVI_URL) { const c = lire(EC, {}); if (!c[slug]) { c[slug] = 1; ecrire(EC, c); } }
       planifier();
-      const el = eleve(), deja = badges()[slug];
+      /* Badge réservé aux élèves connectés (demande du prof, 02/01/2027) : les autres voient seulement leur résultat */
+      const ouvert = !window.SUIVI_URL || !!suivi(), el = eleve(), deja = ouvert && badges()[slug];
       const conseil = ep.ev ? 'Regarde les points à revoir, entraîne-toi dans les parties de la page, puis repasse l’évaluation quand les 12 heures d’attente sont passées' : 'Regarde les points à revoir de chaque exercice, relis la page, demande de l’aide si besoin, puis touche « Recommencer » quand les 12 heures d’attente sont passées';
       carte.innerHTML = `<div class="jd-ep-tete"><span class="jd-logo" aria-hidden="true"></span><div><p class="jd-kicker">Épreuve Jedi · Élèves de 1<sup>re</sup> année · ${ep.u} ${UNITES[ep.u].nom}</p><h3>${esc(ep.titre)} ${genre(ep)}</h3>
 <p class="jd-aide">${ep.bonus ? 'Ce badge est un <strong>bonus</strong>, pour aller plus loin. ' : 'Ce badge est <strong>essentiel</strong> : il est à faire en 1<sup>re</sup> année. '}${ep.ev ? 'Passe l’évaluation ci-dessus pour le gagner. Le droit à l’erreur existe : tu peux toujours progresser.' : `Fais toutes les activités marquées « Compte pour le badge » pour gagner ton badge. Les réponses ne sont pas corrigées pendant l’exercice : tes points et ton bilan arrivent à la fin. C’est un <strong>entraînement</strong> : ton badge garde ton <strong>meilleur résultat</strong>. Tu peux recommencer un exercice <strong>12 heures</strong> après l’avoir terminé : un essai moins réussi ne fait jamais baisser ton badge.`}</p></div></div>
-${etatEnvoi(racine)}
+${fini && !ouvert ? '' : etatEnvoi(racine)}
 ${ep.ev ? '' : `<ol class="jd-liste">${r.map(x => `<li class="${x.fait ? 'fait' : ''}"><span aria-hidden="true">${x.fait ? '✓' : '○'}</span>${esc(x.titre)}<em>${x.fait ? 'terminé' : 'à faire'}</em></li>`).join('')}</ol>`}
-${!fini && ep.ev ? '' : !fini ? `<p class="jd-etat">${faits} activité${faits > 1 ? 's' : ''} terminée${faits > 1 ? 's' : ''} sur ${r.length}. Prends ton temps : termine-les toutes pour débloquer ton badge.</p>` : `
+${!fini && ep.ev ? '' : !fini ? `<p class="jd-etat">${faits} activité${faits > 1 ? 's' : ''} terminée${faits > 1 ? 's' : ''} sur ${r.length}. Prends ton temps : termine-les toutes pour débloquer ton badge.</p>` : !ouvert ? `
+<div class="jd-res"><p>Ton résultat pour cette épreuve :</p>${puce(niv)}<p class="jd-conseil">${niv === 'B' ? '<strong>Bravo, c’est réussi !</strong> Tu as atteint le niveau attendu.' : '<strong>Pas encore… mais tu es en chemin !</strong> Relis les parties à revoir, puis réessaie quand les 12 heures d’attente sont passées.'}</p></div>
+<div class="jd-envoi non"><p><strong>Tu es en 1<sup>re</sup> année ?</strong> Connecte-toi avec ton code pour obtenir ton badge. Ton résultat est gardé sur cet appareil : reviens ensuite ici, sans refaire l’évaluation.</p><a class="btn" href="${racine}pages/mon-passeport-jedi.html">Me connecter</a></div>
+<p class="jd-aide">Tu es dans une autre année, enseignant ou parent ? Il n’y a pas de badge à obtenir, mais ce résultat te montre ce que tu maîtrises déjà. Il reste sur cet appareil.</p>` : `
 <div class="jd-res"><p>Ton niveau pour cette épreuve :</p>${puce(niv)}<p class="jd-devise">« ${NIV[niv].devise} »</p>
 ${niv !== 'B' ? `<p class="jd-conseil"><strong>Pas encore… mais tu es en chemin !</strong> Tes erreurs te montrent quoi retravailler. ${conseil} : ton badge sera mis à jour.</p>` : `<p class="jd-conseil"><strong>Bravo, c’est réussi :</strong> c’est le niveau attendu ! Continue à t’entraîner : ton professeur peut t’accorder le grade de <strong>Maître Jedi</strong> si tu dépasses les attentes en classe.</p>`}</div>
 <form class="jd-form"><div class="jd-champs"><label>Prénom<input name="p" autocomplete="given-name" required value="${esc(el.prenom)}"></label><label>Nom<input name="n" autocomplete="family-name" required value="${esc(el.nom)}"></label></div>
 <button class="btn" type="submit">${deja ? 'Mettre à jour mon badge' : 'Obtenir mon badge'}</button></form>`}
-${deja ? `<div class="jd-apercu"><div class="jd-badge">${badgeSVG(deja)}</div><div class="jd-actions"><button type="button" class="btn jd-png">Télécharger mon badge</button><a class="btn ghost" href="${racine}pages/mon-passeport-jedi.html">Voir mon passeport</a></div></div>` : `<p class="jd-vers-pass"><a class="btn ghost" href="${racine}pages/mon-passeport-jedi.html">Voir mon passeport</a></p>`}`;
+${deja ? `<div class="jd-apercu"><div class="jd-badge">${badgeSVG(deja)}</div><div class="jd-actions"><button type="button" class="btn jd-png">Télécharger mon badge</button><a class="btn ghost" href="${racine}pages/mon-passeport-jedi.html">Voir mon passeport</a></div></div>` : !ouvert ? '' : `<p class="jd-vers-pass"><a class="btn ghost" href="${racine}pages/mon-passeport-jedi.html">Voir mon passeport</a></p>`}`;
       const f = carte.querySelector('.jd-form');
       if (f) f.addEventListener('submit', e => {
         e.preventDefault(); setEleve(f.p.value, f.n.value);
@@ -342,6 +346,7 @@ ${deja ? `<div class="jd-apercu"><div class="jd-badge">${badgeSVG(deja)}</div><d
     }
     maj();
     document.addEventListener('fn-ex-maj', maj);
+    addEventListener('pageshow', e => { if (e.persisted) maj(); });   // retour arrière après la connexion
   }
 
   /* ---------- Passeport ---------- */
@@ -358,11 +363,11 @@ ${deja ? `<div class="jd-apercu"><div class="jd-badge">${badgeSVG(deja)}</div><d
     const court = n => `<span class="jd-tb-niv" style="--c:${NIV[n].couleur}"><b>${n}</b>${NIV[n].grade}</span>`;
     /* Nom de la page (nav.js), affiché seulement s'il diffère du nom du badge */
     const noms = {}; (function lireNav(l) { l.forEach(x => { if (x.h) noms[x.h] = x.t.replace(/'/g, '’'); Object.values(x).forEach(v => { if (Array.isArray(v)) lireNav(v); }); }); })(window.NAV || []);
-    const autre = (s, titre) => noms[s] && noms[s] !== titre ? `<small>Page « ${esc(noms[s])} »</small>` : '';
+    const autre = (s, titre) => noms[s] && noms[s] !== titre ? `<small>Page « ${esc(noms[s])} »</small>` : '';
     const tableau = (eps, t, ec) => `<section class="card jd-carte" id="tous-les-badges"><h2 class="mi-titre"><span class="mi-ic" aria-hidden="true">☰</span>Tous les badges <span class="jd-compte" role="status">${eps.length}</span></h2>
 <p class="jd-aide">${genre({})} à faire en 1<sup>re</sup> année : commence par ceux-là. ${genre({ bonus: 1 })} pour aller plus loin, si tu le souhaites. Touche une ligne pour ouvrir la page.</p>
 <div class="jd-tri" role="group" aria-label="Badges affichés">${[['', 'Tous', eps.length], ['e', ETOILE + 'Essentiels', eps.filter(([, e]) => !e.bonus).length], ['b', PLUS + 'Bonus', eps.filter(([, e]) => e.bonus).length]].map(([v, x, n]) => `<button type="button" data-tri="${v}" aria-pressed="false">${x} <b>${n}</b></button>`).join('')}</div>
-<div class="jd-tb">${Object.keys(UNITES).map(u => `<div class="jd-tb-u teinte-${TEINTE[u]}"><h3><b>${u}</b>${UNITES[u].nom}</h3><ul>${essentielsDabord(eps.filter(([, e]) => e.u === u)).map(([s, e]) => `<li data-genre="${e.bonus ? 'b' : 'e'}"><a href="${racine}pages/${s}.html"><span class="jd-tb-g">${genre(e)}</span><span class="jd-tb-t">${esc(e.titre)}${autre(s, e.titre)}</span>${t[s] ? court(t[s].niveau) : `<em>${ec[s] ? 'en cours' : 'à faire'}</em>`}<span class="jd-tb-go" aria-hidden="true">→</span></a></li>`).join('')}</ul></div>`).join('')}</div></section>`;
+<div class="jd-tb">${Object.keys(UNITES).map(u => `<div class="jd-tb-u teinte-${TEINTE[u]}"><h3><b>${u}</b>${UNITES[u].nom}</h3><ul>${essentielsDabord(eps.filter(([, e]) => e.u === u)).map(([s, e]) => `<li data-genre="${e.bonus ? 'b' : 'e'}"><a href="${racine}pages/${s}.html"><span class="jd-tb-g${e.bonus ? ' bonus' : ''}">${e.bonus ? PLUS : ETOILE}<span class="sr-only">${e.bonus ? 'Bonus' : 'Essentiel'} : </span></span><span class="jd-tb-t">${esc(e.titre)}${autre(s, e.titre)}</span>${t[s] ? court(t[s].niveau) : `<em>${ec[s] ? 'en cours' : 'à faire'}</em>`}<span class="jd-tb-go" aria-hidden="true">→</span></a></li>`).join('')}</ul></div>`).join('')}</div></section>`;
     function trier(v) {
       z.querySelectorAll('[data-tri]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tri === v)));
       z.querySelectorAll('.jd-tb li').forEach(l => { l.hidden = !!v && l.dataset.genre !== v; });

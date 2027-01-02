@@ -419,6 +419,9 @@ html.teintee[data-mode="sombre"]:root .ch-choix [aria-pressed="true"] { backgrou
 :where(html.teintee:not([data-mode="sombre"])) .fq button.ep-tuile { border: 2px solid hsl(calc(var(--ah) + -9) 26% 92%); }
 :where(html.teintee:not([data-mode="sombre"])) .archi .mu-3d button { color: hsl(calc(var(--ah) + -0) 85% 35%); }
 :where(html.teintee:not([data-mode="sombre"])) .bn-page :is(.bn-choix, .bn-liste) button[aria-pressed="true"] > span:first-child { color: hsl(calc(var(--ah) + 0) 83% 35%); }
+html.teintee[data-mode="sombre"]:root .lx-outils :is(input, select) { border-color: hsl(calc(var(--ah) + -1) 30% 27%); }
+:where(html.teintee:not([data-mode="sombre"])) .lx-ess { border: 1.5px solid hsl(calc(var(--ah) + -6) 17% 86%); }
+html.teintee[data-mode="sombre"]:root .lx-ess { border-color: hsl(calc(var(--ah) + -1) 30% 27%); }
 :where(html.teintee[data-mode="sombre"]) .cover { background: linear-gradient(120deg, hsl(calc(var(--ah) + -1) 46% 16%), #261a44) center / cover no-repeat; }
 :where(html.teintee[data-mode="sombre"]) .link-card { border: 1px solid hsl(calc(var(--ah) + -18) 17% 27%); }
 :where(html.teintee[data-mode="sombre"]) .guide-menu button { border: 1px solid hsl(calc(var(--ah) + -17) 20% 27%); }
@@ -737,6 +740,7 @@ html.teintee[data-mode="sombre"]:root .ch-choix [aria-pressed="true"] { backgrou
 :where(html.teintee[data-mode="sombre"]) .mu-3d { background: radial-gradient(120% 90% at 50% 20%, hsl(calc(var(--ah) + -26) 21% 21%), #2a232e); }
 :where(html.teintee[data-mode="sombre"]) .archi .mu-3d button { color: hsl(calc(var(--ah) + -0) 86% 70%); }
 :where(html.teintee[data-mode="sombre"]) .bn-page :is(.bn-choix, .bn-liste) button[aria-pressed="true"] > span:first-child { color: hsl(calc(var(--ah) + 0) 83% 70%); }
+:where(html.teintee[data-mode="sombre"]) .lx-ess { border: 1.5px solid hsl(calc(var(--ah) + -6) 17% 27%); }
 :where(html.teintee[data-mode="sombre"]) #ta-detail::backdrop { background: hsl(calc(var(--ah) + -11) 50% 8% / 0.4); }
 :where(html.teintee[data-mode="sombre"]) #ta-detail .member { border: 1px solid hsl(calc(var(--ah) + -13) 25% 27%); }
 html.teintee[data-mode="sombre"] .vz-tab-fus { background: linear-gradient(90deg, transparent, hsl(calc(var(--ah) + 0) 75% 51% / .13) 20%, hsl(calc(var(--ah) + 0) 75% 51% / .13) 80%, transparent); }

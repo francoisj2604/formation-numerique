@@ -637,8 +637,6 @@ html[data-mode="sombre"] body::before {
 :where(html[data-mode="sombre"]) .xp .review-correct .review-state { color: #7ce9a5; }
 :where(html[data-mode="sombre"]) .xp .review-explanation { border-top: 1px solid rgba(255, 255, 255, 0.08); }
 :where(html[data-mode="sombre"]) .xp .ip-value { background: #43253b; }
-:where(html[data-mode="sombre"]) .xp .device-unavailable { color: #f7c56e; }
-:where(html[data-mode="sombre"]) .xp .device-guides details { background: #2b2b2b; }
 :where(html[data-mode="sombre"]) .cc-vs-col { border-top: 3px solid #3a9b62; }
 :where(html[data-mode="sombre"]) .cc-vs-col li.ok::before { color: #8dd8ac; }
 :where(html[data-mode="sombre"]) .cc-vs-col li.non::before { color: #e38b82; }
@@ -1082,9 +1080,6 @@ html[data-mode="sombre"] body::before {
 :where(html[data-mode="sombre"]) .xp .xb-q-c button.faux { background: #d64545; border-color: #d64545; color: #ffffff; }
 :where(html[data-mode="sombre"]) .xb-q-fb.ok { color: #87deb0; }
 :where(html[data-mode="sombre"]) .xb-q-fb.ko { color: #e9827c; }
-:where(html[data-mode="sombre"]) .xp .device-mac-ou { background: #2a1c49; border: 2px solid #7c4ddb; }
-:where(html[data-mode="sombre"]) .xp .device-mac-ou .eyebrow { color: #a389dc; }
-:where(html[data-mode="sombre"]) .xp .device-i { border: 1.6px solid #2f7fd8; color: #7eb0e7; }
 :where(html[data-mode="sombre"]) .xp-mission-l li { background: #43253b; }
 :where(html[data-mode="sombre"]) .xp-mission-l li em { color: var(--accent-texte); }
 :where(html[data-mode="sombre"]) .xp-m-ok { border: 2px solid #5a3049; background: #2b2b2b; }
@@ -1548,7 +1543,9 @@ html[data-mode="sombre"] body::before {
 :where(html[data-mode="sombre"]) .pass-info.nb { color: #ffffff; }
 :where(html[data-mode="sombre"]) .reflex-visual img { border: 1px solid var(--line, #3d3a50); }
 :where(html[data-mode="sombre"]) .jd-src-ic { color: #ffffff; }
-:where(html[data-mode="sombre"]) .nav-fait { color: #7ce9a5; }
+:where(html[data-mode="sombre"]) .nav-fait circle { fill: #80e59d; }
+:where(html[data-mode="sombre"]) .nav-fait path { stroke: #ffffff; }
+:where(html[data-mode="sombre"]) .dropdown a.current .nav-fait circle { stroke: #ffffff; }
 :where(html[data-mode="sombre"]) .vador.yoda { border-color: #486029; background: radial-gradient(circle at 16% 50%, #443e1a 0, #283313 48%, #3a461b 90%); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48); }
 :where(html[data-mode="sombre"]) .vador.yoda p { color: #aee580; }
 :where(html[data-mode="sombre"]) .ec-chiffres b { color: var(--accent-texte); }
@@ -1585,7 +1582,6 @@ html[data-mode="sombre"] body::before {
 :where(html[data-mode="sombre"]) .jd-legende i { color: color-mix(in srgb, var(--c) 55%, #ffffff); }
 :where(html[data-mode="sombre"]) .ia-lettre { background: color-mix(in srgb, var(--l) 74%, #000000); }
 :where(html[data-mode="sombre"]) .mb-fam > p { color: color-mix(in srgb, var(--fam) 78%, #ffffff); }
-:where(html[data-mode="sombre"]) .xp .device-i { color: #7eafe7; border-color: #1f5fa8; }
 :where(html[data-mode="sombre"]) .archi .cx-filtres button[aria-pressed="true"] span { background: #2b2b2b; }
 :where(html[data-mode="sombre"]) .ia-puces .non { color: #a69eaa; }
 :where(html[data-mode="sombre"]) .rc-lB,
@@ -1756,6 +1752,8 @@ html[data-mode="sombre"] body::before {
 :where(html[data-mode="sombre"]) .jd-tb-niv b { background: color-mix(in srgb, var(--c) 54%, #000000); color: #ffffff; }
 :where(html[data-mode="sombre"]) .jd-genre { background: #ffe08a; color: #f7d06e; }
 :where(html[data-mode="sombre"]) .jd-genre.bonus { background: #29232f; color: #d0cbd3; }
+:where(html[data-mode="sombre"]) .jd-tri [data-tri="e"] svg path,
+:where(html[data-mode="sombre"]) .jd-tb-g:not(.bonus) svg path { fill: #f7d56e; stroke: #f7c96e; }
 :where(html[data-mode="sombre"]) .jd-tri button[aria-pressed="true"] { color: #ffffff; }
 :where(html[data-mode="sombre"]) .mb-b.mb-va { background: #c81538; color: #ffffff; }
 :where(html[data-mode="sombre"]) .mb-prog-q .mb-b.mb-ac { background: #1b6fc0; }
@@ -2162,7 +2160,6 @@ html[data-mode="sombre"] body::before {
 :where(html[data-mode="sombre"]) .bn-filtres button[aria-pressed="true"] { color: #ffffff; }
 :where(html[data-mode="sombre"]) .bn-filtres button[aria-pressed="true"] span { color: #ffffff; }
 :where(html[data-mode="sombre"]) .bn-act figure { background: #2b2b2b; }
-:where(html[data-mode="sombre"]) .nu-ess { background: #ffe08a; color: #f7d06e; }
 :where(html[data-mode="sombre"]) mk-blocs > svg path:not(.mk-sel) { stroke: rgba(255, 255, 255, 0.28); }
 :where(html[data-mode="sombre"]) .mk-sel { stroke: #f7d76e; }
 :where(html[data-mode="sombre"]) mk-blocs > .mk-l,
@@ -2176,8 +2173,25 @@ html[data-mode="sombre"] body::before {
 :where(html[data-mode="sombre"]) .mk-led i { background: rgba(0, 0, 0, 0.28); }
 :where(html[data-mode="sombre"]) .mk-led i.on { background: #2b2b2b; }
 :where(html[data-mode="sombre"]) .fq .ep-champs button[aria-pressed="true"]:has(mk-blocs) { background: var(--accent-soft, #2a3d17); box-shadow: 0 0 0 3px var(--accent-dark, #000000); }
-:where(html[data-mode="sombre"]) .fc-cours .fc-menu i.nu-ess,
-:where(html[data-mode="sombre"]) .fc-cours .fc-menu i.nu-ess svg { color: #f7d06e; }
+:where(html[data-mode="sombre"]) .ma-ipad { background: #1b1b1f; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.368); }
+:where(html[data-mode="sombre"]) .ma-cote { border-right: 1px solid rgba(255, 255, 255, 0.09); }
+:where(html[data-mode="sombre"]) .ma-cote .ici { background: #111113; }
+:where(html[data-mode="sombre"]) .ma-det .ma-g { color: #ababb1; }
+:where(html[data-mode="sombre"]) .ma-groupe { background: #2b2b2b; }
+:where(html[data-mode="sombre"]) .xp .ma-groupe button { color: #e6e6e7; }
+:where(html[data-mode="sombre"]) .xp .ma-groupe button + button { border-top: 1px solid rgba(255, 255, 255, 0.09); }
+:where(html[data-mode="sombre"]) .ma-groupe button span:last-child { color: #ababb1; }
+:where(html[data-mode="sombre"]) .xp .ma-groupe button[aria-pressed="true"] { background: #182940; }
+:where(html[data-mode="sombre"]) .ma-groupe button[aria-pressed="true"] span:last-child { color: #81aae4; }
+:where(html[data-mode="sombre"]) .ou-acces a:hover { color: #ffffff; }
+:where(html[data-mode="sombre"]) .nu-ess svg path,
+:where(html[data-mode="sombre"]) .jd-genre:not(.bonus) svg path { fill: #f7d56e; stroke: #f7c96e; }
+:where(html[data-mode="sombre"]) .jd-genre:not(.bonus) { background: #3c3317; color: #f7d06e; }
+:where(html[data-mode="sombre"]) .ch-accueil .objets-mention { color: #9b9b9b; }
+:where(html[data-mode="sombre"]) .lx-etoile { fill: #f7d56e; stroke: #f7c96e; }
+:where(html[data-mode="sombre"]) .lx-ess { border: 1.5px solid #513949; background: #2b2b2b; }
+:where(html[data-mode="sombre"]) .lx-ess[aria-pressed="true"] { border-color: #c98500; background: #403518; color: #f7d06e; box-shadow: inset 0 0 0 1px #000000; }
+:where(html[data-mode="sombre"]) .lx-ess:focus-visible { outline: 3px solid rgba(var(--accent-rgb), 0.4); }
 :where(html[data-mode="sombre"]) .page-jump a { background: rgba(43, 43, 43, 0.8); border: 1px solid rgba(255, 255, 255, 0.09); }
 :where(html[data-mode="sombre"]) .page-jump a:hover { color: #ffffff; }
 :where(html[data-mode="sombre"]) .student .pic img { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.304)); }

@@ -13,8 +13,8 @@
   let ok = [];
   try { ok = JSON.parse(localStorage.getItem('fn-lexique') || '{}').ok || []; } catch (e) {}
 
-  /* Mots essentiels : les mots-clés des grands concepts liés à cette unité */
-  const ESS = (window.LX_ESSENTIELS || {})[u];
+  /* Mots essentiels : ceux du référentiel de 1re, comme dans le lexique */
+  const ESS = window.LX_REFERENTIEL;
   const essentiels = new Set(ESS ? ESS.map(norm) : CON.filter(c => c.th.some(dansU)).flatMap(c => c.cles.map(norm)));
   const mots = window.LX_MOTS.filter(w => dansU(w.th)).map(w => Object.assign({}, w, {
     id: 'mot-' + slug(w.m), cat: (TH[w.th] || {}).cat, ess: essentiels.has(norm(w.m))

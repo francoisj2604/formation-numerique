@@ -9,7 +9,7 @@
   /* Filet de sécurité : si une page n'a pas les lignes du mode sombre dans <head>, on les ajoute ici. */
   if (!document.documentElement.classList.contains('mode-ok')) {
     const lien = document.createElement('link');
-    lien.rel = 'stylesheet'; lien.href = root + 'assets/css/sombre.css?v=0434b830';
+    lien.rel = 'stylesheet'; lien.href = root + 'assets/css/sombre.css?v=3b6f7f64';
     document.head.appendChild(lien);
     let m = null;
     try { m = localStorage.getItem('fn-mode'); } catch (e) {}
@@ -1341,8 +1341,8 @@ const REALISE_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQTZJ_WxjLd
     return out;
   }
   const fmt = d => `${d[2]}${d[2] === 1 ? 'er' : ''} ${MOIS[d[1] - 1]} ${d[0]}`;
-  /* Menus du haut : petite coche verte à droite des pages déjà réalisées en classe */
-  const COCHE = '<span class="nav-fait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span class="nav-fait-t">, réalisé en classe</span></span>';
+  /* Menus du haut : rond vert plein, V blanc, à droite des pages déjà réalisées en classe */
+  const COCHE = '<span class="nav-fait"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="m7.2 12.4 3.3 3.3 6.4-6.8"/></svg><span class="nav-fait-t">, réalisé en classe</span></span>';
   function menus(T) {
     document.querySelectorAll('.mainnav .dropdown a[href]').forEach(a => {
       const y = T[a.getAttribute('href').split('/').pop().replace(/\.html.*$/, '')], c = a.querySelector('.nav-fait');
@@ -1464,7 +1464,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const p = document.body.dataset.page, racine = document.body.dataset.root || '';
   if (!p || ['parents', 'contact', 'espace-enseignant-jedi'].includes(p) || window.top !== window) return;
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = racine + 'assets/css/assistant.css?v=b561b53c';
-  const c = document.createElement('script'); c.src = racine + 'assets/js/assistant.js?v=61960a9e';
+  const c = document.createElement('script'); c.src = racine + 'assets/js/assistant.js?v=712395b2';
   l.onload = () => document.body.append(c); document.head.append(l);
 });
 
@@ -1787,11 +1787,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const unite = nav.find(n => /^u[1-5]-/.test(n.h) && (n.h === page || (n.c || []).some(c => c.h === page)));
   const outils = nav.find(n => n.h === 'mes-outils-numeriques'), outil = outils && [outils, ...outils.c.flatMap(c => [c, ...(c.c || [])])].some(c => c.h === page);
   const ressources = page === 'mes-ressources'; // sa vidéo est accompagnée d'un accès à toutes les fiches
-  if (!tete || !(unite || outil || ressources) || page === 'dessiner-avec-du-code') return; // page d'exercices : pas de fiche mémo
-  const groupe = page === 'mes-outils-numeriques' || ressources || unite && unite.h === page, titre = groupe ? 'Fiches mémo' : 'Fiche mémo';
+  if (!tete || !(unite || outil || ressources) || page === 'dessiner-avec-du-code' || page === 'mes-outils-numeriques') return; // page d'exercices : pas de fiche mémo ; « Mes outils » : boîte retirée par le prof
+  const groupe = ressources || unite && unite.h === page, titre = groupe ? 'Fiches mémo' : 'Fiche mémo';
   const lien = (classe, html) => {
     const a = document.createElement('a'); a.className = classe; a.innerHTML = html;
-    a.href = 'fiches-memo.html' + (ressources ? '' : '#') + (ressources ? '' : page === 'mes-outils-numeriques' ? 'outils' : groupe ? page.slice(0, 2) : page); return a;
+    a.href = 'fiches-memo.html' + (ressources ? '' : '#') + (ressources ? '' : groupe ? page.slice(0, 2) : page); return a;
   };
   const feuille = `<span class="mo-vue-f"><img src="../assets/img/fiches/${ressources ? 'les-algorithmes' : page}.webp" alt="" width="264" height="373"></span>`;
   const barre = document.querySelector('main .guide-menu, main .ar-tete:has(.ar-onglets), main .xp-tabs');
@@ -1801,7 +1801,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (film && (!groupe || ressources)) { film.append(lien('va-fiche', `${feuille}<span class="va-fiche-txt"><strong>${titre}</strong><span>${ressources ? 'À relire avant une évaluation.' : 'L’essentiel, à relire ou à compléter.'}</span><span class="btn">${ressources ? 'Voir les fiches' : 'Ouvrir la fiche'}</span></span>`)); if (!barre) return; }
   if (ressources) return;
   const suite = tete.nextElementSibling, apres = suite && suite.matches('.page-jump') ? suite : tete;
-  apres.after(lien('mo-boite' + (barre ? ' avec-menu' : ''), `${feuille}<span class="mo-boite-txt"><strong>${titre}</strong><span>${groupe ? (page === 'mes-outils-numeriques' ? 'Une fiche par outil : choisis celle que tu veux relire.' : 'Une fiche par activité : choisis celle que tu veux relire.') : 'L’essentiel de cette page, à relire, à compléter ou à imprimer.'}</span></span><span class="btn">${groupe ? 'Voir les fiches' : 'Ouvrir la fiche'}</span>`));
+  apres.after(lien('mo-boite' + (barre ? ' avec-menu' : ''), `${feuille}<span class="mo-boite-txt"><strong>${titre}</strong><span>${groupe ? 'Une fiche par activité : choisis celle que tu veux relire.' : 'L’essentiel de cette page, à relire, à compléter ou à imprimer.'}</span></span><span class="btn">${groupe ? 'Voir les fiches' : 'Ouvrir la fiche'}</span>`));
 });
 
 /* ---------- Questions ratées : gardées sur l'appareil pour « Mes erreurs à revoir » (passeport, revoir.js) ----------

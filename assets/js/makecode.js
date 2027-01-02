@@ -45,7 +45,7 @@
     if (m = t.match(/^(montrer nombre) (.+)$/)) return `${m[1]} ${valeur(m[2])}`;
     if (m = t.match(/^(pause \(ms\)) (\d+)$/)) return `${m[1]} ${val(m[2] + FL)}`;
     if (m = t.match(/^(lorsque le bouton|lorsque le) (A\+B|A|B|logo) (est .*)$/)) return `${m[1]} ${choix(m[2])} ${esc(m[3])}`;
-    if (m = t.match(/^(lorsque) (secouer)$/)) return `${m[1]} ${choix(m[2])}`;
+    if (m = t.match(/^(lorsque) (secouer|chute libre)$/)) return `${m[1]} ${choix(m[2])}`;
     if (m = t.match(/^(répéter) (\d+) (fois)$/)) return `${m[1]} ${val(m[2])} ${m[3]}`;
     if (m = t.match(/^(définir|modifier) (\S+) (à|de) (.+)$/)) return `${m[1]} ${choix(esc(m[2]))} ${m[3]} ${valeur(m[4])}`;
     if (m = t.match(/^(jouer la mélodie) (.+)$/)) return `${m[1]} ${choix(esc(m[2]))}`;

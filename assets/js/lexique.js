@@ -12,7 +12,9 @@
   const slug = s => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const tri = (a, b) => a.m.localeCompare(b.m, 'fr', { sensitivity: 'base' });
 
+  const REF = new Set(window.LX_REFERENTIEL || []);   /* mots cités par le référentiel de 1re */
   MOTS.forEach(w => {
+    w.ess = REF.has(w.m);
     w.id = 'mot-' + slug(w.m);
     w.cat = (TH[w.th] || {}).cat;
     w.key = norm([w.m, w.v || '', w.d, w.ex || ''].join(' '));
@@ -23,7 +25,7 @@
 
   /* Mémoire : mots maîtrisés, mode révision et classement (gardés sur l'iPad) */
   const KEY = 'fn-lexique';
-  const st = { vue: 'cat', revision: false, flashNon: true, ok: [], q: '', s: '', cat: '', th: '', con: '' };
+  const st = { vue: 'cat', revision: false, flashNon: true, ok: [], q: '', s: '', cat: '', th: '', con: '', ess: false };
   try { const m = JSON.parse(localStorage.getItem(KEY) || '{}'); ['vue', 'revision', 'flashNon', 'ok'].forEach(k => { if (k in m) st[k] = m[k]; }); } catch (e) {}
   let ouverts = { cat: '', th: '', az: 'A' };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ vue: st.vue, revision: st.revision, flashNon: st.flashNon, ok: st.ok })); } catch (e) {} };
@@ -33,21 +35,8 @@
   if (st.vue === 'seq') st.vue = 'cat';
   const UN = window.LX_UNITES || {};
   if (TH[prm.get('th')]) st.th = prm.get('th');
-
-  /* ---------- Les grands concepts ---------- */
-  const zc = document.getElementById('lx-concepts');
-  if (zc) {
-    zc.innerHTML = CON.map(c => {
-      const n = MOTS.filter(w => c.th.includes(w.th)).length;
-      return `<article class="lx-concept">
-        <div class="lx-c-tete"><span class="topic-icon sym">${ic(c.ic)}</span><h3>${esc(c.t)}</h3></div>
-        <p>${esc(c.d)}</p>
-        <p class="lx-c-seq">${[...new Set(c.th.map(k => TH[k].cat))].map(k => `<a class="lx-s lx-u c-${k}" href="${UN[k]}.html" title="${esc(CAT[k])}">${esc(CAT[k].slice(0, 2))}</a>`).join('')}</p>
-        <ul class="lx-c-cles" aria-label="Mots-clés">${c.cles.map(m => { const w = parNom(m); return w ? `<li><button type="button" data-voir="${w.id}">${esc(w.m)}</button></li>` : ''; }).join('')}</ul>
-        <button type="button" class="btn ghost lx-c-tout" data-concept="${c.id}">Voir les ${n} mots <span aria-hidden="true">→</span></button>
-      </article>`;
-    }).join('');
-  }
+  if (prm.has('essentiels')) st.ess = true;
+  const ETOILE = '<svg class="lx-etoile" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>';
 
   /* ---------- Outils ---------- */
   const opt = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${k}">${esc(v ? v(k, t) : t)}</option>`).join('');
@@ -57,6 +46,7 @@
       <label class="lx-q">Rechercher un mot<input type="search" data-f="q" placeholder="ex. cookie, boucle, pièce jointe…" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
       <label>Unité<select data-f="cat"><option value="">Toutes les unités</option>${opt(CAT)}</select></label>
       <label>Thème<select data-f="th"><option value="">Tous les thèmes</option>${opt(TH, (k, o) => o.t)}</select></label>
+      <button type="button" class="lx-ess" data-ess aria-pressed="false">${ETOILE}Mots essentiels</button>
     </div>
     <div class="lx-barre">
       <div class="lx-vues" role="group" aria-label="Classer les mots">${Object.entries(VUES).map(([k, t]) => `<button type="button" data-vue="${k}">${t}</button>`).join('')}</div>
@@ -71,7 +61,7 @@
       <div class="lx-rev-bloc">
         <div class="lx-rev-tete"><span class="lx-rev-ic">${ic('cards')}</span><div><h3>Flashcards</h3><p>Une carte à la fois : le mot d’un côté, la définition de l’autre.</p></div></div>
         <label class="lx-check"><input type="checkbox" data-flashnon> Seulement les mots que je ne maîtrise pas encore</label>
-        <p class="lx-fc-info">Les flashcards utilisent les mots affichés (recherche, unité, thème).</p>
+        <p class="lx-fc-info">Les flashcards utilisent les mots affichés (recherche, unité, thème, mots essentiels).</p>
         <p class="lx-fc-go"><button type="button" class="btn" data-flash="new"></button><button type="button" class="btn ghost" data-flash="reprendre" hidden></button></p>
       </div>
     </div>
@@ -95,7 +85,7 @@
     const orig = w.o === 'p' ? '<span class="lx-badge prim" title="Mot déjà rencontré en primaire : à revoir">Vu en primaire</span>'
       : w.o === 'n' ? '<span class="lx-badge nouv" title="Nouveauté du programme 2026-2027">Nouveau</span>' : '';
     return `<article class="lx-mot c-${w.cat}${ok ? ' ok' : ''}"${avecId ? ` id="${w.id}"` : ''} data-id="${w.id}">
-      <div class="lx-mot-tete"><h4>${esc(w.m)}</h4>
+      <div class="lx-mot-tete"><h4>${esc(w.m)}${w.ess ? ETOILE + '<span class="sr"> (mot essentiel)</span>' : ''}</h4>
         <button type="button" class="lx-coche" data-ok="${w.id}" aria-pressed="${ok}" title="Je maîtrise ce mot">${ic('ok')}<span class="sr">Je maîtrise « ${esc(w.m)} »</span></button></div>
       <div class="lx-cache"><p class="lx-def">${esc(w.d)}</p>${w.ex ? `<p class="lx-ex"><b>Exemple :</b> ${esc(w.ex)}</p>` : ''}</div>
       <p class="lx-voir-def" aria-hidden="true">Touche pour voir la définition</p>
@@ -106,7 +96,7 @@
   const filtres = () => {
     const q = norm(st.q.trim());
     const con = CON.find(c => c.id === st.con);
-    return MOTS.filter(w => (!q || w.key.includes(q)) && (!st.cat || w.cat === st.cat)
+    return MOTS.filter(w => (!q || w.key.includes(q)) && (!st.cat || w.cat === st.cat) && (!st.ess || w.ess)
       && (!st.th || w.th === st.th) && (!con || con.th.includes(w.th)));
   };
 
@@ -150,7 +140,8 @@
     $('.lx-raz').hidden = !n;
     app.querySelectorAll('[data-vue]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vue === st.vue));
     const con = CON.find(c => c.id === st.con);
-    $('.lx-actifs').innerHTML = con ? `<button type="button" class="lx-puce" data-concept="">Concept : ${esc(con.t)} <span aria-hidden="true">✕</span></button>` : '';
+    $('.lx-actifs').innerHTML = con ? `<button type="button" class="lx-puce" data-concept="">Concept : ${esc(con.t)} <span aria-hidden="true">✕</span></button>` : st.ess ? `<p class="lx-ess-info">${ETOILE}<span>Les <b>mots essentiels</b> sont ceux du référentiel, le programme officiel de 1<sup>re</sup> année. Commence par eux.</span></p>` : '';
+    $('[data-ess]').setAttribute('aria-pressed', st.ess);
     ['q', 'cat', 'th'].forEach(k => { const el = $(`[data-f="${k}"]`); if (el.value !== st[k]) el.value = st[k]; });
     $('[data-revision]').checked = st.revision;
     $('[data-flashnon]').checked = st.flashNon;
@@ -167,7 +158,7 @@
   }
 
   const lettre = w => norm(w.m)[0].toUpperCase();
-  function toutAfficher() { st.q = ''; st.s = ''; st.cat = ''; st.th = ''; st.con = ''; }
+  function toutAfficher() { st.q = ''; st.s = ''; st.cat = ''; st.th = ''; st.con = ''; st.ess = false; }
   function voir(id) {
     if (!res.querySelector('#' + CSS.escape(id))) {
       toutAfficher();
@@ -194,8 +185,9 @@
     if (e.target.closest('[data-pdf]')) { exporterPdf(e.target.closest('[data-pdf]')); return; }
     const fb = e.target.closest('[data-flash]');
     if (fb && app.contains(fb)) { fcOuvrir(fb.dataset.flash === 'reprendre'); return; }
-    const t = e.target.closest('[data-vue],[data-ok],[data-concept],[data-voir],[data-tout],[data-groupe],[data-lettre],.lx-raz,.lx-mot');
+    const t = e.target.closest('[data-ess],[data-vue],[data-ok],[data-concept],[data-voir],[data-tout],[data-groupe],[data-lettre],.lx-raz,.lx-mot');
     if (!t) return;
+    if ('ess' in t.dataset) { st.ess = !st.ess; st.con = ''; rendre(); return; }
     if (t.dataset.lettre) { ouverts.az = t.dataset.lettre; rendre(); res.querySelector(`[data-lettre="${ouverts.az}"]`).focus({ preventScroll: true }); }
     else if (t.dataset.groupe) {
       const k = t.dataset.groupe;
@@ -384,6 +376,7 @@
     const ROSE = [208, 19, 127], vide = st.revision;
     /* Ce que contient l'export (filtres) */
     const filtresTxt = [];
+    if (st.ess) filtresTxt.push('Mots essentiels');
     if (st.cat) filtresTxt.push(CAT[st.cat]);
     if (st.th) filtresTxt.push(TH[st.th].t);
     const con = CON.find(c => c.id === st.con); if (con) filtresTxt.push('Concept : ' + con.t);
